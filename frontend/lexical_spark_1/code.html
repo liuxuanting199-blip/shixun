@@ -1,0 +1,305 @@
+<!DOCTYPE html><html class="light" lang="zh"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>章节学习 - 沉浸式阅读</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Google Fonts: Inter -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-fixed": "#001551",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary-fixed": "#002107",
+                    "inverse-primary": "#b7c4ff",
+                    "on-tertiary-container": "#f7fff2",
+                    "outline-variant": "#c4c5d6",
+                    "on-background": "#1b1b1d",
+                    "surface-container": "#f0edef",
+                    "secondary-container": "#7857f8",
+                    "on-error": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "primary-container": "#456aea",
+                    "surface-container-high": "#eae7ea",
+                    "tertiary-fixed-dim": "#53e16f",
+                    "inverse-surface": "#303032",
+                    "primary-fixed": "#dce1ff",
+                    "surface-variant": "#e4e2e4",
+                    "primary-fixed-dim": "#b7c4ff",
+                    "primary": "#2650cf",
+                    "on-secondary-container": "#fffbff",
+                    "on-secondary-fixed": "#1c0062",
+                    "on-primary-fixed-variant": "#0039b5",
+                    "surface-bright": "#fcf8fb",
+                    "error": "#ba1a1a",
+                    "background": "#fcf8fb",
+                    "surface-dim": "#dcd9dc",
+                    "inverse-on-surface": "#f3f0f2",
+                    "tertiary-container": "#008733",
+                    "error-container": "#ffdad6",
+                    "outline": "#747686",
+                    "secondary-fixed-dim": "#cabeff",
+                    "surface-container-low": "#f6f3f5",
+                    "on-secondary": "#ffffff",
+                    "on-primary-container": "#fffbff",
+                    "on-tertiary": "#ffffff",
+                    "on-tertiary-fixed-variant": "#00531c",
+                    "secondary": "#5f3add",
+                    "on-primary": "#ffffff",
+                    "surface": "#fcf8fb",
+                    "on-surface": "#1b1b1d",
+                    "on-secondary-fixed-variant": "#4918c8",
+                    "tertiary": "#006b27",
+                    "surface-container-highest": "#e4e2e4",
+                    "tertiary-fixed": "#72fe88",
+                    "secondary-fixed": "#e6deff",
+                    "surface-tint": "#2953d2",
+                    "on-surface-variant": "#434654"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "24px",
+                    "nav_height": "72px",
+                    "base": "8px",
+                    "content_max_width": "1200px",
+                    "margin_desktop": "40px",
+                    "margin_mobile": "16px",
+                    "page_max_width": "1440px"
+            },
+            "fontFamily": {
+                    "h1": ["Inter"],
+                    "label": ["Inter"],
+                    "caption": ["Inter"],
+                    "h1-mobile": ["Inter"],
+                    "h3": ["Inter"],
+                    "h2": ["Inter"],
+                    "body": ["Inter"],
+                    "section-title": ["Inter"]
+            },
+            "fontSize": {
+                    "h1": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label": ["12px", {"lineHeight": "1", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                    "caption": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "h1-mobile": ["28px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "h3": ["22px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                    "h2": ["26px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "section-title": ["20px", {"lineHeight": "1.4", "fontWeight": "600"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .interactive-word {
+            transition: all 0.2s ease;
+            cursor: pointer;
+            border-radius: 4px;
+            padding: 2px 4px;
+            margin: -2px -4px;
+        }
+        .interactive-word:hover {
+            background-color: #dce1ff; /* primary-fixed */
+            color: #001551; /* on-primary-fixed */
+        }
+        .interactive-word.active {
+            background-color: #456aea; /* primary-container */
+            color: #fffbff; /* on-primary-container */
+        }
+        
+        /* High line height for immersive reading */
+        .reading-canvas p {
+            line-height: 2.2;
+            margin-bottom: 1.5rem;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body min-h-screen flex flex-col pb-[100px]">
+<!-- Standard Lexical Spark TopNavBar -->
+<header class="bg-surface-container-lowest border-b border-outline-variant h-nav_height sticky top-0 z-40 flex items-center justify-between px-margin_mobile md:px-margin_desktop">
+<div class="flex items-center gap-4">
+<a class="w-10 h-10 rounded-full flex items-center justify-center bg-surface-container-high hover:bg-surface-container transition-colors text-on-surface-variant" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">arrow_back</span>
+</a>
+<div>
+<h1 class="font-section-title text-section-title text-on-surface">第05章：商务面试</h1>
+</div>
+</div>
+<div class="hidden md:flex items-center gap-2">
+<span class="px-3 py-1 bg-surface-container rounded-full font-label text-label text-on-surface-variant">B1</span>
+<span class="px-3 py-1 bg-surface-container rounded-full font-label text-label text-on-surface-variant">商务</span>
+<span class="px-3 py-1 bg-surface-container rounded-full font-label text-label text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">schedule</span> 45分钟
+        </span>
+</div>
+</header>
+<!-- Progress Stepper -->
+<div class="bg-surface-container-lowest border-b border-outline-variant/50 py-3 px-margin_mobile md:px-margin_desktop">
+<div class="max-w-content_max_width mx-auto">
+<ul class="flex items-center justify-between md:justify-start md:gap-8 overflow-x-auto no-scrollbar">
+<li class="flex items-center gap-2 text-primary">
+<span class="w-6 h-6 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label">1</span>
+<span class="font-label text-label font-bold whitespace-nowrap">阅读</span>
+</li>
+<li class="hidden md:block w-8 h-[1px] bg-outline-variant"></li>
+<li class="flex items-center gap-2 text-on-surface-variant opacity-60">
+<span class="w-6 h-6 rounded-full border border-outline-variant flex items-center justify-center font-label text-label">2</span>
+<span class="font-label text-label whitespace-nowrap">听力</span>
+</li>
+<li class="hidden md:block w-8 h-[1px] bg-outline-variant"></li>
+<li class="flex items-center gap-2 text-on-surface-variant opacity-60">
+<span class="w-6 h-6 rounded-full border border-outline-variant flex items-center justify-center font-label text-label">3</span>
+<span class="font-label text-label whitespace-nowrap">口语</span>
+</li>
+<li class="hidden md:block w-8 h-[1px] bg-outline-variant"></li>
+<li class="flex items-center gap-2 text-on-surface-variant opacity-60">
+<span class="w-6 h-6 rounded-full border border-outline-variant flex items-center justify-center font-label text-label">4</span>
+<span class="font-label text-label whitespace-nowrap">写作</span>
+</li>
+</ul>
+</div>
+</div>
+<!-- Main Content Grid -->
+<main class="flex-grow max-w-content_max_width w-full mx-auto px-margin_mobile md:px-margin_desktop py-gutter flex flex-col lg:flex-row gap-gutter">
+<!-- Left Column: Reading Canvas (70%) -->
+<article class="w-full lg:w-[70%] flex-shrink-0">
+<div class="bg-surface-container-lowest rounded-[20px] shadow-sm border border-outline-variant/30 p-8 md:p-16 h-full">
+<div class="max-w-[640px] mx-auto reading-canvas font-body text-body text-on-surface">
+<h2 class="font-h2 text-h2 mb-8 text-on-surface">The Final Round</h2>
+<p class="">Emily took a deep breath before stepping into the glass-walled conference room. Her <span class="interactive-word" onclick="highlightWord(this, 'portfolio')">portfolio</span> felt heavy under her arm, a tangible record of three years of relentless late nights and weekend projects. The interview panel, consisting of three senior executives, looked up simultaneously as she entered.</p>
+<p class="">"Good morning, Emily. Please, take a seat," said the woman in the center, gesturing to the sleek ergonomic chair opposite them. "We've been reviewing your <span class="interactive-word" onclick="highlightWord(this, 'trajectory')">trajectory</span> at your current firm, and frankly, it's quite impressive."</p>
+<p class="">Emily smiled professionally, ensuring her posture communicated confidence without crossing into arrogance. "Thank you. I've always believed that <span class="interactive-word active" onclick="highlightWord(this, 'diligence')">diligence</span> and strategic foresight are the cornerstones of effective product management."</p>
+<p class="">The executive on the right, a man with sharp features and a no-nonsense demeanor, leaned forward. "Let's skip the pleasantries. If we hand you the reins to our Q3 launch, what is your immediate plan to <span class="interactive-word" onclick="highlightWord(this, 'mitigate')">mitigate</span> the supply chain bottlenecks we've been experiencing?"</p>
+<p class="">This was the moment she had prepared for. She didn't flinch. She opened her portfolio, not out of necessity, but to set a deliberate, measured pace for her response.</p>
+</div>
+</div>
+</article>
+<!-- Right Column: Side Panel (30%) -->
+<aside class="w-full lg:w-[30%] flex flex-col gap-6 sticky top-[140px]">
+<!-- AI Context Insight -->
+<div class="bg-secondary-container text-on-secondary-container rounded-[20px] p-6 shadow-sm relative overflow-hidden">
+<!-- Subtle glow effect via radial gradient -->
+<div class="absolute -top-10 -right-10 w-32 h-32 bg-on-secondary-container opacity-10 rounded-full blur-2xl"></div>
+<div class="flex items-center gap-2 mb-4 relative z-10">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<h3 class="font-section-title text-section-title">AI 洞察</h3>
+</div>
+<p class="font-body text-body opacity-90 relative z-10">
+                    短语 <strong>"skip the pleasantries"</strong> 表明沟通方式转向高压、直接的风格，这在关键的商业环境中很常见。注意 Emily 如何使用实物道具（她的作品集）来控制对话的节奏。
+                </p>
+</div>
+<!-- Today's Vocabulary -->
+<div class="bg-surface-container-lowest rounded-[20px] shadow-sm border border-outline-variant/30 overflow-hidden flex flex-col">
+<div class="p-4 border-b border-outline-variant/30 bg-surface-bright">
+<h3 class="font-section-title text-section-title text-on-surface">核心词汇</h3>
+</div>
+<div class="p-2 flex flex-col gap-1">
+<!-- Active Vocab Card -->
+<div class="p-3 rounded-xl bg-primary-fixed/20 border border-primary-fixed transition-colors flex flex-col gap-1 cursor-pointer" id="vocab-diligence">
+<div class="flex justify-between items-start">
+<span class="font-section-title text-section-title text-primary">diligence</span>
+<button class="text-primary hover:bg-primary-container w-8 h-8 rounded-full flex items-center justify-center transition-colors">
+<span class="material-symbols-outlined text-[18px]">volume_up</span>
+</button>
+</div>
+<span class="font-caption text-caption text-on-surface-variant italic">名词</span>
+<p class="font-body text-body text-on-surface text-sm mt-1">细心且持久的工作或努力。</p>
+</div>
+<!-- Inactive Vocab Card -->
+<div class="p-3 rounded-xl hover:bg-surface-container-low border border-transparent transition-colors flex flex-col gap-1 cursor-pointer" id="vocab-mitigate">
+<div class="flex justify-between items-start">
+<span class="font-section-title text-section-title text-on-surface">mitigate</span>
+<button class="text-on-surface-variant hover:bg-surface-container w-8 h-8 rounded-full flex items-center justify-center transition-colors">
+<span class="material-symbols-outlined text-[18px]">volume_up</span>
+</button>
+</div>
+<span class="font-caption text-caption text-on-surface-variant italic">动词</span>
+<p class="font-body text-body text-on-surface text-sm mt-1">减轻严重性、严肃性或痛苦。</p>
+</div>
+<!-- Inactive Vocab Card -->
+<div class="p-3 rounded-xl hover:bg-surface-container-low border border-transparent transition-colors flex flex-col gap-1 cursor-pointer" id="vocab-trajectory">
+<div class="flex justify-between items-start">
+<span class="font-section-title text-section-title text-on-surface">trajectory</span>
+<button class="text-on-surface-variant hover:bg-surface-container w-8 h-8 rounded-full flex items-center justify-center transition-colors">
+<span class="material-symbols-outlined text-[18px]">volume_up</span>
+</button>
+</div>
+<span class="font-caption text-caption text-on-surface-variant italic">名词</span>
+<p class="font-body text-body text-on-surface text-sm mt-1">飞行射弹或物体在给定外力作用下移动的轨迹。</p>
+</div>
+</div>
+</div>
+<!-- Business Culture Tips -->
+<div class="bg-surface-container-lowest rounded-[20px] shadow-sm border border-outline-variant/30 p-6 flex flex-col gap-4">
+<div class="flex items-center gap-2 text-tertiary-container">
+<span class="material-symbols-outlined text-[20px]">lightbulb</span>
+<h3 class="font-section-title text-section-title text-on-surface">文化提示</h3>
+</div>
+<div class="bg-cover bg-center w-full h-24 rounded-lg" data-alt="A cinematic, soft-focus shot of a modern glass-walled boardroom. The lighting is bright and airy, reflecting a high-end corporate environment. Subdued cool tones emphasize professionalism and focus. No people are fully visible, just the sleek furniture and bright atmosphere." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAuc4QbEAuUWBc8-g2GKGoznx6hlh8Fffh82OiRPZ0ABD07YHKN42rU25W1UfCOnauggAtsT1zqTlYvAP0szcfWWzLh3OBlS_psG5mZiF8-JhyffLc3AwPGlt7QZsZk-PmQbFlkIRx4M_MtXj4ooGw7oZ0y2J5pwC2NA46NDnh-D9P-fp2QyCxBr6h3pRjfPeqT8tjncJjZN7X-echJwxG6_g9qoKNgOA7DWE4hhi3vTIJMlt8dEi9ldSkbWL1Q6kSKOVEJZJW0buM')"></div>
+<p class="font-caption text-caption text-on-surface-variant">
+                    在西方的企业面试中，保持眼神交流和自信的姿势与您提供的口头回答一样重要。
+                </p>
+</div>
+</aside>
+</main>
+<!-- Contextual Footer (Task Progress) -->
+<footer class="fixed bottom-0 left-0 w-full bg-surface-container-lowest border-t border-outline-variant shadow-[0_-4px_20px_rgba(0,0,0,0.05)] py-4 px-margin_mobile md:px-margin_desktop z-50">
+<div class="max-w-content_max_width mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+<!-- Progress Indicator -->
+<div class="flex items-center gap-4 w-full md:w-1/2">
+<span class="font-label text-label text-on-surface-variant whitespace-nowrap">阅读进度</span>
+<div class="w-full bg-surface-container-highest rounded-full h-2 overflow-hidden">
+<div class="bg-primary h-full rounded-full transition-all duration-500" style="width: 72%;"></div>
+</div>
+<span class="font-label text-label text-primary font-bold">72%</span>
+</div>
+<!-- Next Action -->
+<button class="w-full md:w-auto h-12 bg-primary hover:bg-on-primary-fixed-variant text-on-primary font-label text-label px-8 rounded-xl transition-colors flex items-center justify-center gap-2 shadow-sm">
+<span class="">下一步：听力实验室</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</footer>
+<!-- Simple Interaction Script for Demo purposes -->
+<script>
+        function highlightWord(element, wordId) {
+            // Remove active class from all words
+            document.querySelectorAll('.interactive-word').forEach(el => el.classList.remove('active'));
+            // Add active class to clicked word
+            element.classList.add('active');
+            
+            // Reset all vocab cards styling
+            document.querySelectorAll('[id^="vocab-"]').forEach(el => {
+                el.classList.remove('bg-primary-fixed/20', 'border-primary-fixed');
+                el.classList.add('hover:bg-surface-container-low', 'border-transparent');
+                el.querySelector('.text-primary')?.classList.replace('text-primary', 'text-on-surface');
+            });
+
+            // Highlight corresponding vocab card
+            const targetCard = document.getElementById('vocab-' + wordId);
+            if(targetCard) {
+                targetCard.classList.remove('hover:bg-surface-container-low', 'border-transparent');
+                targetCard.classList.add('bg-primary-fixed/20', 'border-primary-fixed');
+                targetCard.querySelector('span.text-on-surface')?.classList.replace('text-on-surface', 'text-primary');
+                
+                // Scroll into view if needed (smoothly)
+                targetCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        }
+    </script>
+
+
+</body></html>

@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Lexical Spark Studio - 控制面板</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#2650cf",
+                        background: "#F7F8FC",
+                        surface: "#FFFFFF",
+                        "on-surface": "#1B1B1D",
+                        "on-surface-variant": "#6E6E73", // Apple-style gray
+                        outline: "#E5E5E7",
+                    },
+                    borderRadius: {
+                        "card": "16px", // More refined border radius
+                        "button": "8px",
+                    },
+                    fontFamily: {
+                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'sans-serif'],
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #F7F8FC; -webkit-font-smoothing: antialiased; }
+        .glass-nav { background: rgba(255, 255, 255, 0.72); backdrop-filter: saturate(180%) blur(20px); }
+        .card-shadow { 
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02), 0 10px 20px rgba(0,0,0,0.04); 
+            transition: transform 0.2s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.2s cubic-bezier(0.2, 0, 0, 1);
+        }
+        .card-shadow:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.04), 0 12px 24px rgba(0,0,0,0.06);
+        }
+        .custom-scrollbar::-webkit-scrollbar { height: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #E4E2E4; border-radius: 10px; }
+        .tracking-tight-heading { letter-spacing: -0.025em; }
+    </style>
+</head>
+<body class="min-h-screen text-on-surface">
+<!-- Header -->
+<header class="fixed top-0 left-0 right-0 h-[64px] glass-nav z-50 border-b border-outline/60">
+<div class="max-w-[1440px] mx-auto px-10 h-full flex items-center justify-between">
+<div class="flex items-center gap-10">
+<span class="text-[20px] font-bold text-on-surface tracking-tight-heading">Lexical Spark Studio</span>
+<nav class="flex items-center gap-1">
+<a class="bg-primary/10 text-primary px-4 py-1.5 rounded-button font-medium text-sm" href="#">控制面板</a>
+<a class="text-on-surface-variant hover:text-on-surface px-4 py-1.5 rounded-button font-medium text-sm transition-colors" href="#">内容库</a>
+<a class="text-on-surface-variant hover:text-on-surface px-4 py-1.5 rounded-button font-medium text-sm transition-colors" href="#">编辑器</a>
+<a class="text-on-surface-variant hover:text-on-surface px-4 py-1.5 rounded-button font-medium text-sm transition-colors" href="#">用户管理</a>
+</nav>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]">search</span>
+<input class="pl-9 pr-4 py-1.5 bg-background/50 border-none rounded-button text-sm w-56 focus:ring-1 focus:ring-primary/40 focus:bg-white transition-all placeholder:text-on-surface-variant/60" placeholder="搜索资源..." type="text"/>
+</div>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-on-surface transition-colors text-[22px]">notifications</button>
+<div class="h-8 w-8 rounded-full overflow-hidden border border-outline ring-2 ring-white ring-offset-0">
+<img alt="Avatar" class="h-full w-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCkYZuUV8bkXJfvr5q2nElQGrgftMxhNnop6TK-433ujnrCbpP9QxFT9eiJuBfB4iCIZG87KhAaE6H0Km_wUwwv1akfwl2hxM8KnNrNosTORNcLXieawlkcbc8Jfl0f_lC_M3eqERdOpBUCqk-g4ylpM_57yH2E0lxVcgs41_dD6XvDnoQEq3s7ytqDNKeJd8gn-hRhiLW-vlGzL1XZaTiko133xjXHTcHx3o_lk0suSoeyXLpHzTHchjtJQuemovjd4Me6nKg86Pw"/>
+</div>
+</div>
+</div>
+</header>
+<main class="pt-[104px] pb-16 max-w-[1440px] mx-auto px-10">
+<!-- Welcome Section -->
+<section class="mb-10">
+<h1 class="text-[32px] font-bold mb-1 tracking-tight-heading">欢迎回来，管理员</h1>
+<p class="text-on-surface-variant text-lg">您的工作空间已同步最新的语言资产。</p>
+</section>
+<!-- Stats Grid -->
+<section class="grid grid-cols-4 gap-6 mb-12">
+<div class="bg-surface p-6 rounded-card card-shadow border border-outline/40">
+<div class="flex justify-between items-center mb-6">
+<div class="p-2.5 bg-blue-50 rounded-lg text-blue-600">
+<span class="material-symbols-outlined text-[20px]">auto_stories</span>
+</div>
+<span class="text-emerald-500 text-xs font-semibold px-2 py-0.5 bg-emerald-50 rounded-full">+12%</span>
+</div>
+<div class="text-[32px] font-bold tracking-tight mb-1">24</div>
+<div class="text-on-surface-variant text-xs font-medium">故事总数</div>
+</div>
+<div class="bg-surface p-6 rounded-card card-shadow border border-outline/40">
+<div class="flex justify-between items-center mb-6">
+<div class="p-2.5 bg-indigo-50 rounded-lg text-indigo-600">
+<span class="material-symbols-outlined text-[20px]">menu_book</span>
+</div>
+<span class="text-emerald-500 text-xs font-semibold px-2 py-0.5 bg-emerald-50 rounded-full">+5%</span>
+</div>
+<div class="text-[32px] font-bold tracking-tight mb-1">168</div>
+<div class="text-on-surface-variant text-xs font-medium">已编写章节</div>
+</div>
+<div class="bg-surface p-6 rounded-card card-shadow border border-outline/40">
+<div class="flex justify-between items-center mb-6">
+<div class="p-2.5 bg-emerald-50 rounded-lg text-emerald-600">
+<span class="material-symbols-outlined text-[20px]">verified</span>
+</div>
+<span class="text-emerald-500 text-xs font-semibold px-2 py-0.5 bg-emerald-50 rounded-full">+2</span>
+</div>
+<div class="text-[32px] font-bold tracking-tight mb-1">142</div>
+<div class="text-on-surface-variant text-xs font-medium">已发布资产</div>
+</div>
+<div class="bg-surface p-6 rounded-card card-shadow border border-outline/40">
+<div class="flex justify-between items-center mb-6">
+<div class="p-2.5 bg-slate-50 rounded-lg text-slate-500">
+<span class="material-symbols-outlined text-[20px]">edit_note</span>
+</div>
+<span class="text-on-surface-variant/60 text-xs font-medium px-2 py-0.5 bg-slate-50 rounded-full">稳定</span>
+</div>
+<div class="text-[32px] font-bold tracking-tight mb-1">26</div>
+<div class="text-on-surface-variant text-xs font-medium">进行中草稿</div>
+</div>
+</section>
+<!-- Quick Actions -->
+<section class="mb-12">
+<h2 class="text-[14px] font-semibold text-on-surface-variant uppercase tracking-widest mb-6">快速操作</h2>
+<div class="grid grid-cols-4 gap-6">
+<button class="bg-surface p-6 rounded-card border border-outline/40 card-shadow flex flex-col items-start gap-4 text-left group">
+<div class="p-3 bg-primary/5 rounded-xl text-primary group-hover:bg-primary group-hover:text-white transition-all">
+<span class="material-symbols-outlined">add_circle</span>
+</div>
+<div>
+<div class="font-bold text-[15px]">创建故事</div>
+<div class="text-xs text-on-surface-variant mt-1">开启一个新的语言叙事项目</div>
+</div>
+</button>
+<button class="bg-surface p-6 rounded-card border border-outline/40 card-shadow flex flex-col items-start gap-4 text-left group">
+<div class="p-3 bg-primary/5 rounded-xl text-primary group-hover:bg-primary group-hover:text-white transition-all">
+<span class="material-symbols-outlined">post_add</span>
+</div>
+<div>
+<div class="font-bold text-[15px]">新增章节</div>
+<div class="text-xs text-on-surface-variant mt-1">为现有故事添加更多精彩内容</div>
+</div>
+</button>
+<button class="bg-surface p-6 rounded-card border border-outline/40 card-shadow flex flex-col items-start gap-4 text-left group">
+<div class="p-3 bg-primary/5 rounded-xl text-primary group-hover:bg-primary group-hover:text-white transition-all">
+<span class="material-symbols-outlined">mic</span>
+</div>
+<div>
+<div class="font-bold text-[15px]">上传音频</div>
+<div class="text-xs text-on-surface-variant mt-1">管理并同步故事的配音资源</div>
+</div>
+</button>
+<button class="bg-surface p-6 rounded-card border border-outline/40 card-shadow flex flex-col items-start gap-4 text-left group">
+<div class="p-3 bg-primary/5 rounded-xl text-primary group-hover:bg-primary group-hover:text-white transition-all">
+<span class="material-symbols-outlined">publish</span>
+</div>
+<div>
+<div class="font-bold text-[15px]">发布故事</div>
+<div class="text-xs text-on-surface-variant mt-1">完成审核并推送到全球内容库</div>
+</div>
+</button>
+</div>
+</section>
+<div class="grid grid-cols-12 gap-10">
+<!-- Left Column -->
+<div class="col-span-8 space-y-12">
+<!-- Recent Stories -->
+<section>
+<div class="flex items-center justify-between mb-6">
+<h2 class="text-[22px] font-bold tracking-tight-heading">最近故事</h2>
+<a class="text-primary text-sm font-medium hover:opacity-80 transition-opacity" href="#">查看全部</a>
+</div>
+<div class="flex gap-6 overflow-x-auto pb-4 custom-scrollbar">
+<!-- Card 1 -->
+<div class="min-w-[340px] bg-surface rounded-card card-shadow border border-outline/40 overflow-hidden group">
+<div class="h-48 relative overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000 ease-out" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZ27rndSuFPNtGzMqvJYgkxwQvb6U4ffMDEIL7yASVs6aCh2r2nMhJMqnQ1MNR0T0INavEDB8FUMBsODPetVsOyjyYKLeIUv5O7NB2xWXaWZAs9En_BMxtsn-MKtlZhVnrmVZxL7HlfzLou3YWEIlY4-Gpb2v_p-RUi4oNjxEbyGeKNJDN58IsBuIvUATN_-kRIoAysYaHc6pVJLnW78G7PcaoEWNtR9HqOJz0M4xX0VEd3-2XZx6cxLdem4o1iHxTARUGrq9W9pw"/>
+<div class="absolute top-4 left-4 bg-black/60 backdrop-blur-md text-white px-3 py-1 rounded-full text-[10px] font-bold tracking-wider">B2 UPPER INT.</div>
+</div>
+<div class="p-6">
+<h3 class="font-bold text-lg mb-4">深夜图书馆</h3>
+<div class="flex items-center justify-between">
+<span class="flex items-center gap-1.5 text-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">format_list_bulleted</span> 
+                                    12 章节
+                                </span>
+<span class="px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-600 text-[10px] font-bold uppercase">已发布</span>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="min-w-[340px] bg-surface rounded-card card-shadow border border-outline/40 overflow-hidden group">
+<div class="h-48 relative overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000 ease-out" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-_F762WM60Vy0qMp8CXreNiFseGcPqL1oYbmF29ipkf53cAd5r2-IELvo1HROXooWE5xoWk8ecVNMr3MiMbYKoIVKoau1twSFZwEKPBArSpU5wVg7TKBeKRQtSX47lAD4yf2pwoNl6TKG27dyRa5TIBDfa9Ca4QMtp4-Y6EeqIT42Km84Mq530vVY3xX0QEQhAND4_Kw-kbcDMKyEq83g9jvAoR9reEQ43ZJ47PMVfYO3djEkUxtbc5j2g8hbSBGauu09_xjMa8w"/>
+<div class="absolute top-4 left-4 bg-black/60 backdrop-blur-md text-white px-3 py-1 rounded-full text-[10px] font-bold tracking-wider">A2 BEGINNER</div>
+</div>
+<div class="p-6">
+<h3 class="font-bold text-lg mb-4">山谷回声</h3>
+<div class="flex items-center justify-between">
+<span class="flex items-center gap-1.5 text-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">format_list_bulleted</span> 
+                                    8 章节
+                                </span>
+<span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-500 text-[10px] font-bold uppercase">草稿</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Pending Publish -->
+<section>
+<div class="flex items-center justify-between mb-6">
+<h2 class="text-[22px] font-bold tracking-tight-heading">待发布内容</h2>
+<span class="px-2 py-0.5 bg-orange-100 text-orange-600 text-[10px] font-bold rounded">2 项待办</span>
+</div>
+<div class="bg-surface rounded-card card-shadow border border-outline/40 overflow-hidden divide-y divide-outline/30">
+<div class="p-5 flex items-center justify-between hover:bg-slate-50 transition-colors">
+<div class="flex items-center gap-5">
+<div class="w-11 h-11 rounded-lg bg-primary/5 flex items-center justify-center text-primary border border-primary/10">
+<span class="material-symbols-outlined text-[20px]">description</span>
+</div>
+<div>
+<p class="font-bold text-sm">炼金术士的秘密 - 第 5 章</p>
+<p class="text-xs text-on-surface-variant mt-0.5">修改于 2小时前 • <span class="font-medium text-on-surface">Sarah J.</span></p>
+</div>
+</div>
+<div class="flex gap-3">
+<button class="px-5 py-2 rounded-button border border-outline text-xs font-semibold hover:bg-white transition-all">审核</button>
+<button class="px-5 py-2 rounded-button bg-primary text-white text-xs font-semibold shadow-sm hover:brightness-110 transition-all">发布</button>
+</div>
+</div>
+<div class="p-5 flex items-center justify-between hover:bg-slate-50 transition-colors">
+<div class="flex items-center gap-5">
+<div class="w-11 h-11 rounded-lg bg-primary/5 flex items-center justify-center text-primary border border-primary/10">
+<span class="material-symbols-outlined text-[20px]">description</span>
+</div>
+<div>
+<p class="font-bold text-sm">现代神话 - 第 2 章</p>
+<p class="text-xs text-on-surface-variant mt-0.5">修改于 5小时前 • <span class="font-medium text-on-surface">Marc K.</span></p>
+</div>
+</div>
+<div class="flex gap-3">
+<button class="px-5 py-2 rounded-button border border-outline text-xs font-semibold hover:bg-white transition-all">审核</button>
+<button class="px-5 py-2 rounded-button bg-primary text-white text-xs font-semibold shadow-sm hover:brightness-110 transition-all">发布</button>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column (Recent Activities) -->
+<aside class="col-span-4">
+<h2 class="text-[22px] font-bold tracking-tight-heading mb-6">最近动态</h2>
+<div class="bg-surface p-8 rounded-card card-shadow border border-outline/40">
+<div class="relative space-y-10 before:absolute before:left-[4px] before:top-2 before:bottom-2 before:w-[1px] before:bg-outline/60">
+<div class="relative pl-8">
+<div class="absolute left-0 top-1.5 w-[9px] h-[9px] rounded-full bg-primary ring-4 ring-white z-10"></div>
+<div>
+<p class="text-[14px] font-bold leading-tight">新增故事</p>
+<p class="text-xs text-on-surface-variant mt-1">管理员创建了 <span class="text-on-surface font-medium">"霓虹地平线"</span></p>
+<p class="text-[10px] text-on-surface-variant/50 mt-1.5 uppercase font-bold tracking-widest">10 分钟前</p>
+</div>
+</div>
+<div class="relative pl-8">
+<div class="absolute left-0 top-1.5 w-[9px] h-[9px] rounded-full bg-indigo-400 ring-4 ring-white z-10"></div>
+<div>
+<p class="text-[14px] font-bold leading-tight">修改章节</p>
+<p class="text-xs text-on-surface-variant mt-1"><span class="text-on-surface font-medium">Sarah J.</span> 修改了 "植物私语 - 第 3 章"</p>
+<p class="text-[10px] text-on-surface-variant/50 mt-1.5 uppercase font-bold tracking-widest">1 小时前</p>
+</div>
+</div>
+<div class="relative pl-8">
+<div class="absolute left-0 top-1.5 w-[9px] h-[9px] rounded-full bg-emerald-500 ring-4 ring-white z-10"></div>
+<div>
+<p class="text-[14px] font-bold leading-tight">发布内容</p>
+<p class="text-xs text-on-surface-variant mt-1"><span class="text-on-surface font-medium">"山谷回声"</span> 现已上线</p>
+<p class="text-[10px] text-on-surface-variant/50 mt-1.5 uppercase font-bold tracking-widest">4 小时前</p>
+</div>
+</div>
+<div class="relative pl-8">
+<div class="absolute left-0 top-1.5 w-[9px] h-[9px] rounded-full bg-rose-500 ring-4 ring-white z-10"></div>
+<div>
+<p class="text-[14px] font-bold leading-tight">删除章节</p>
+<p class="text-xs text-on-surface-variant mt-1">管理员删除了 "旧日阴影" 的预览节</p>
+<p class="text-[10px] text-on-surface-variant/50 mt-1.5 uppercase font-bold tracking-widest">昨天, 4:30 PM</p>
+</div>
+</div>
+</div>
+<button class="w-full mt-10 py-3 rounded-button bg-background text-xs font-bold text-on-surface-variant hover:bg-slate-100 hover:text-on-surface transition-all">显示全部动态</button>
+</div>
+<!-- Contextual Note (Linear style) -->
+<div class="mt-8 p-4 bg-primary/5 rounded-xl border border-primary/10 flex gap-3">
+<span class="material-symbols-outlined text-primary text-[20px]">info</span>
+<p class="text-xs text-primary/80 leading-relaxed font-medium">系统将在 24 小时后自动备份您的所有最新工作成果。请确保网络连接稳定。</p>
+</div>
+</aside>
+</div>
+</main>
+<script>
+    // Micro-interactions and Entrance animations
+    document.addEventListener('DOMContentLoaded', () => {
+        const sections = document.querySelectorAll('section, aside');
+        sections.forEach((el, i) => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(12px)';
+            setTimeout(() => {
+                el.style.transition = 'all 0.8s cubic-bezier(0.16, 1, 0.3, 1)';
+                el.style.opacity = '1';
+                el.style.transform = 'translateY(0)';
+            }, 80 * i);
+        });
+    });
+</script>
+</body></html>

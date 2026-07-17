@@ -1,0 +1,370 @@
+<!DOCTYPE html><html class="light" lang="zh-CN"><head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>故事工坊 | Lexical Spark Studio</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            background-color: #F7F8FC;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .glass-blur {
+            backdrop-filter: blur(8px);
+            background: rgba(255, 255, 255, 0.8);
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #9ca3af; }
+
+        .story-card-hover .action-overlay {
+            opacity: 0;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .story-card-hover:hover .action-overlay {
+            opacity: 1;
+        }
+        .story-card-hover:hover .card-image {
+            transform: scale(1.05);
+        }
+    </style>
+    <script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container-low": "#f6f3f5",
+                      "surface": "#fcf8fb",
+                      "background": "#fcf8fb",
+                      "outline": "#747686",
+                      "on-primary-container": "#fffbff",
+                      "on-tertiary": "#ffffff",
+                      "on-tertiary-fixed": "#002107",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-bright": "#fcf8fb",
+                      "error-container": "#ffdad6",
+                      "tertiary-fixed-dim": "#53e16f",
+                      "on-primary-fixed-variant": "#0039b5",
+                      "on-secondary-container": "#fffbff",
+                      "surface-container-high": "#eae7ea",
+                      "on-tertiary-container": "#f7fff2",
+                      "on-error": "#ffffff",
+                      "inverse-surface": "#303032",
+                      "primary-fixed-dim": "#b7c4ff",
+                      "on-surface": "#1b1b1d",
+                      "secondary-container": "#7857f8",
+                      "outline-variant": "#c4c5d6",
+                      "inverse-primary": "#b7c4ff",
+                      "tertiary-container": "#008733",
+                      "primary-container": "#456aea",
+                      "on-error-container": "#93000a",
+                      "tertiary": "#006b27",
+                      "on-secondary": "#ffffff",
+                      "inverse-on-surface": "#f3f0f2",
+                      "surface-container-highest": "#e4e2e4",
+                      "on-secondary-fixed-variant": "#4918c8",
+                      "on-secondary-fixed": "#1c0062",
+                      "surface-variant": "#e4e2e4",
+                      "primary": "#2650cf",
+                      "secondary-fixed-dim": "#cabeff",
+                      "error": "#ba1a1a",
+                      "surface-dim": "#dcd9dc",
+                      "primary-fixed": "#dce1ff",
+                      "on-tertiary-fixed-variant": "#00531c",
+                      "on-primary": "#ffffff",
+                      "surface-tint": "#2953d2",
+                      "secondary-fixed": "#e6deff",
+                      "tertiary-fixed": "#72fe88",
+                      "surface-container": "#f0edef",
+                      "on-primary-fixed": "#001551",
+                      "on-surface-variant": "#434654",
+                      "on-background": "#1b1b1d",
+                      "secondary": "#5f3add"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "gutter": "24px",
+                      "nav_height": "72px",
+                      "margin_mobile": "16px",
+                      "page_max_width": "1440px",
+                      "margin_desktop": "40px",
+                      "content_max_width": "1200px",
+                      "base": "8px"
+              },
+              "fontFamily": {
+                      "label": ["Inter", "sans-serif"],
+                      "h1": ["Inter", "sans-serif"],
+                      "body": ["Inter", "sans-serif"],
+                      "section-title": ["Inter", "sans-serif"],
+                      "h2": ["Inter", "sans-serif"],
+                      "caption": ["Inter", "sans-serif"],
+                      "h3": ["Inter", "sans-serif"],
+                      "h1-mobile": ["Inter", "sans-serif"]
+              },
+              "fontSize": {
+                      "label": ["12px", {"lineHeight": "1", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                      "h1": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "section-title": ["20px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                      "h2": ["26px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "caption": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                      "h3": ["22px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                      "h1-mobile": ["28px", {"lineHeight": "1.2", "fontWeight": "700"}]
+              }
+            },
+          },
+        }
+      </script>
+</head>
+<body class="bg-[#F7F8FC]">
+<!-- Fixed Top Header -->
+<header class="fixed top-0 w-full h-[72px] bg-surface dark:bg-surface-container-high shadow-[0_8px_30px_rgba(0,0,0,0.06)] z-50">
+    <div class="flex items-center justify-between px-margin_desktop max-w-page_max_width mx-auto h-full">
+        <div class="flex items-center gap-8">
+            <span class="font-h2 text-h2 font-bold text-primary dark:text-primary-fixed">Lexical Spark Studio</span>
+            <nav class="hidden md:flex items-center gap-2">
+                <a class="text-on-surface-variant hover:text-primary px-4 py-2 font-medium transition-colors hover:bg-primary-container/10 transition-all duration-200" href="#">控制面板</a>
+                <a class="bg-primary text-on-primary rounded-xl px-4 py-2 font-medium" href="#">内容库</a>
+                <a class="text-on-surface-variant hover:text-primary px-4 py-2 font-medium transition-colors hover:bg-primary-container/10 transition-all duration-200" href="#">编辑器</a>
+                <a class="text-on-surface-variant hover:text-primary px-4 py-2 font-medium transition-colors hover:bg-primary-container/10 transition-all duration-200" href="#">用户管理</a>
+            </nav>
+        </div>
+        <div class="flex items-center gap-4">
+            <button class="material-symbols-outlined text-on-surface-variant p-2 hover:bg-surface-container rounded-full transition-colors" data-icon="notifications">notifications</button>
+            <div class="w-10 h-10 rounded-full bg-surface-container overflow-hidden border border-outline-variant">
+                <img alt="Admin Avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCD6M7mCyyUXRagS5i7RdQxBDzPqMzqjFHFUJJYz2IbrMRJ_hLqsA7_yOyJQaFAyi-L8s2inS9PVxnL3Q7ST-jis7wO8do3lazjSbkwayO6SVtDyF-YG43G-c6of8cAyWX7M9aE9bOv4x5g9HQ5S3m6giUMzI4C9lNSwlzG85X6Q7tH_bssaxjIElae1X7iVBd15X--1MSy_IpTrpGcynZ_PoMr2pN82LpWnb43ziod3UfZfZSl2NslJhsi0owQn0f4H9HJSWoTh34">
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- Main Content Canvas -->
+<main class="pt-[104px] px-margin_desktop max-w-page_max_width mx-auto pb-8">
+    <!-- Header Section -->
+    <section class="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-6">
+        <div class="space-y-1">
+            <h1 class="font-h1 text-[30px] font-bold text-on-surface">故事工坊</h1>
+            <p class="font-body text-body text-on-surface-variant">管理所有英语故事</p>
+        </div>
+        <button class="bg-primary text-on-primary h-[48px] px-8 rounded-[14px] font-medium flex items-center gap-2 shadow-lg shadow-primary/20 hover:scale-[1.02] active:scale-95 transition-all">
+            <span class="material-symbols-outlined" data-icon="add">add</span>
+            创建故事
+        </button>
+    </section>
+
+    <!-- Search & Filters -->
+    <section class="mb-10 space-y-6">
+        <div class="flex flex-col lg:flex-row gap-4 items-center">
+            <!-- Search Bar -->
+            <div class="relative w-full lg:max-w-md">
+                <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline" data-icon="search">search</span>
+                <input class="w-full h-[48px] pl-12 pr-4 rounded-[14px] border-[#ECECEC] bg-white focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all font-body text-body" placeholder="搜索故事名称或关键词..." type="text">
+            </div>
+            <!-- Filters -->
+            <div class="flex items-center gap-2 overflow-x-auto pb-2 w-full no-scrollbar">
+                <button class="px-5 py-2 bg-primary text-white rounded-full text-caption font-medium whitespace-nowrap">全部</button>
+                <button class="px-5 py-2 bg-white text-on-surface-variant border border-[#ECECEC] rounded-full text-caption font-medium hover:border-primary hover:text-primary transition-colors whitespace-nowrap">商务</button>
+                <button class="px-5 py-2 bg-white text-on-surface-variant border border-[#ECECEC] rounded-full text-caption font-medium hover:border-primary hover:text-primary transition-colors whitespace-nowrap">校园</button>
+                <button class="px-5 py-2 bg-white text-on-surface-variant border border-[#ECECEC] rounded-full text-caption font-medium hover:border-primary hover:text-primary transition-colors whitespace-nowrap">旅行</button>
+                <button class="px-5 py-2 bg-white text-on-surface-variant border border-[#ECECEC] rounded-full text-caption font-medium hover:border-primary hover:text-primary transition-colors whitespace-nowrap">餐饮</button>
+                <button class="px-5 py-2 bg-white text-on-surface-variant border border-[#ECECEC] rounded-full text-caption font-medium hover:border-primary hover:text-primary transition-colors whitespace-nowrap">酒店</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Story Library Grid -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+        <!-- Story Card 1 -->
+        <div class="group relative bg-white rounded-[24px] overflow-hidden shadow-[0_8px_30px_rgba(0,0,0,0.06)] flex flex-col story-card-hover transition-all duration-300">
+            <div class="relative aspect-[3/4] overflow-hidden bg-surface-container">
+                <img class="w-full h-full object-cover card-image transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD30AWa3b0usj4YcrD0_WoGLauTE9rK67iPCsZi27t4nBOu6w85FTGOQLvpHXkk2me6fJvdj9VUb3KwgHQiqSN9qJmC_ydyc_WU-YkmqIe9TOV5teBnX1yLcsikzIIOjL0UUAkYOLMpnZkPEtc8oaCak07thtuiv3ASnx-d2nK-YD47F_hLJPVpD-liAGybXJKGDZzsCzEa9wpyQQnv3Grk58FzJ6jWoj2ZgerSp3lEAaW0OdULatd9SMZLVOHowSSEzRcJD8iU3sk">
+                <div class="absolute top-4 left-4">
+                    <span class="px-3 py-1 bg-white/90 backdrop-blur-sm rounded-lg text-label font-bold text-primary shadow-sm">B2 Upper Int.</span>
+                </div>
+                <!-- Hover Actions -->
+                <div class="action-overlay absolute inset-0 bg-black/40 flex flex-col items-center justify-center gap-3 p-6 glass-blur">
+                    <button class="w-full py-2.5 bg-white text-on-surface rounded-xl font-medium flex items-center justify-center gap-2 hover:bg-primary hover:text-white transition-all">
+                        <span class="material-symbols-outlined text-[20px]" data-icon="edit">edit</span> 编辑
+                    </button>
+                    <button class="w-full py-2.5 bg-white text-on-surface rounded-xl font-medium flex items-center justify-center gap-2 hover:bg-primary hover:text-white transition-all">
+                        <span class="material-symbols-outlined text-[20px]" data-icon="account_tree">account_tree</span> 管理章节
+                    </button>
+                    <div class="flex gap-3 w-full">
+                        <button class="flex-1 py-2.5 bg-white text-on-surface rounded-xl font-medium flex items-center justify-center gap-2 hover:bg-primary hover:text-white transition-all">
+                            <span class="material-symbols-outlined text-[20px]" data-icon="visibility">visibility</span> 预览
+                        </button>
+                        <button class="w-12 h-12 bg-error/10 text-error rounded-xl font-medium flex items-center justify-center hover:bg-error hover:text-white transition-all">
+                            <span class="material-symbols-outlined" data-icon="delete">delete</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="p-6 flex flex-col flex-grow">
+                <h3 class="font-h3 text-h3 text-on-surface mb-1 line-clamp-1">会议室危机</h3>
+                <p class="font-body text-caption text-on-surface-variant mb-4 line-clamp-1">在充满挑战的高级办公环境中处理复杂的商务谈判。</p>
+                <div class="mt-auto space-y-3 pt-4 border-t border-outline-variant/30">
+                    <div class="flex justify-between items-center text-caption text-on-surface-variant">
+                        <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[18px]" data-icon="auto_stories">auto_stories</span> 12 章节</span>
+                        <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[18px]" data-icon="schedule">schedule</span> 45分钟 学习时长</span>
+                    </div>
+                    <p class="text-[11px] uppercase tracking-wider font-bold text-outline">更新于 2天前</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Story Card 2 -->
+        <div class="group relative bg-white rounded-[24px] overflow-hidden shadow-[0_8px_30px_rgba(0,0,0,0.06)] flex flex-col story-card-hover transition-all duration-300">
+            <div class="relative aspect-[3/4] overflow-hidden bg-surface-container">
+                <img class="w-full h-full object-cover card-image transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_Th2q1g6FW-l19i64FBmvcZoiiTXesZqZ52Oa0MwWaznueo59CtLY6dsfQJDBJ58JZo-NCSkOnjVPATmoNhFCQU7hKTh2cBbYjhdLBSjG9vuGBNuDgjlmh-9ZP5SHXE2_dHqwIwHPYMXHYtzw87XxJHudwsmv5CnRDHTe7aoXfmwSMhdhAYBoZR0EdCvIyoPnw0rhMZN6tC0tTdKK1NDIzb9ujcQHZrAYAiXreCve3VRzw5lgxseBdXIpriN5Ztrm8M0V-UnWJSo">
+                <div class="absolute top-4 left-4">
+                    <span class="px-3 py-1 bg-white/90 backdrop-blur-sm rounded-lg text-label font-bold text-secondary shadow-sm">A2 Pre-Int.</span>
+                </div>
+                <div class="action-overlay absolute inset-0 bg-black/40 flex flex-col items-center justify-center gap-3 p-6 glass-blur">
+                    <button class="w-full py-2.5 bg-white text-on-surface rounded-xl font-medium flex items-center justify-center gap-2 hover:bg-primary hover:text-white transition-all">
+                        <span class="material-symbols-outlined text-[20px]" data-icon="edit">edit</span> 编辑
+                    </button>
+                    <button class="w-full py-2.5 bg-white text-on-surface rounded-xl font-medium flex items-center justify-center gap-2 hover:bg-primary hover:text-white transition-all">
+                        <span class="material-symbols-outlined text-[20px]" data-icon="account_tree">account_tree</span> 管理章节
+                    </button>
+                    <div class="flex gap-3 w-full">
+                        <button class="flex-1 py-2.5 bg-white text-on-surface rounded-xl font-medium flex items-center justify-center gap-2 hover:bg-primary hover:text-white transition-all">
+                            <span class="material-symbols-outlined text-[20px]" data-icon="visibility">visibility</span> 预览
+                        </button>
+                        <button class="w-12 h-12 bg-error/10 text-error rounded-xl font-medium flex items-center justify-center hover:bg-error hover:text-white transition-all">
+                            <span class="material-symbols-outlined" data-icon="delete">delete</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="p-6 flex flex-col flex-grow">
+                <h3 class="font-h3 text-h3 text-on-surface mb-1 line-clamp-1">抵达佛罗伦萨</h3>
+                <p class="font-body text-caption text-on-surface-variant mb-4 line-clamp-1">掌握实用的旅行用语和文化礼仪，开启佛罗伦萨之旅。</p>
+                <div class="mt-auto space-y-3 pt-4 border-t border-outline-variant/30">
+                    <div class="flex justify-between items-center text-caption text-on-surface-variant">
+                        <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[18px]" data-icon="auto_stories">auto_stories</span> 8 章节</span>
+                        <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[18px]" data-icon="schedule">schedule</span> 30分钟 学习时长</span>
+                    </div>
+                    <p class="text-[11px] uppercase tracking-wider font-bold text-outline">更新于 1周前</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Story Card 3 -->
+        <div class="group relative bg-white rounded-[24px] overflow-hidden shadow-[0_8px_30px_rgba(0,0,0,0.06)] flex flex-col story-card-hover transition-all duration-300">
+            <div class="relative aspect-[3/4] overflow-hidden bg-surface-container">
+                <img class="w-full h-full object-cover card-image transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9gS4-WWa_kS9Fx391TejKoIkXqnG58ssnatGH_86EiFvZsArEd4Rv3ZaG58Srr4Fp1nSerfJC7Wjj8gpWF14G9z5jZIy7R2YULgYJw_YCc2M9GGCq0_uSzwrCbti0AUiJ2TLyopvJBX3zD7fzEg7tIMnKjExuwfHUzt3A38gEmZgUybAGLoRJUjZ_ZsV-Uon-2PXEnpJCwUCo2yFQfaPHyJujPi6pdGAsWjTC5a_rUzbyUDEAQiILpzK38gi_jI5gmtMN_y0ltAI">
+                <div class="absolute top-4 left-4">
+                    <span class="px-3 py-1 bg-white/90 backdrop-blur-sm rounded-lg text-label font-bold text-tertiary shadow-sm">C1 Advanced</span>
+                </div>
+                <div class="action-overlay absolute inset-0 bg-black/40 flex flex-col items-center justify-center gap-3 p-6 glass-blur">
+                    <button class="w-full py-2.5 bg-white text-on-surface rounded-xl font-medium flex items-center justify-center gap-2 hover:bg-primary hover:text-white transition-all">
+                        <span class="material-symbols-outlined text-[20px]" data-icon="edit">edit</span> 编辑
+                    </button>
+                    <button class="w-full py-2.5 bg-white text-on-surface rounded-xl font-medium flex items-center justify-center gap-2 hover:bg-primary hover:text-white transition-all">
+                        <span class="material-symbols-outlined text-[20px]" data-icon="account_tree">account_tree</span> 管理章节
+                    </button>
+                    <div class="flex gap-3 w-full">
+                        <button class="flex-1 py-2.5 bg-white text-on-surface rounded-xl font-medium flex items-center justify-center gap-2 hover:bg-primary hover:text-white transition-all">
+                            <span class="material-symbols-outlined text-[20px]" data-icon="visibility">visibility</span> 预览
+                        </button>
+                        <button class="w-12 h-12 bg-error/10 text-error rounded-xl font-medium flex items-center justify-center hover:bg-error hover:text-white transition-all">
+                            <span class="material-symbols-outlined" data-icon="delete">delete</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="p-6 flex flex-col flex-grow">
+                <h3 class="font-h3 text-h3 text-on-surface mb-1 line-clamp-1">校园生活动态</h3>
+                <p class="font-body text-caption text-on-surface-variant mb-4 line-clamp-1">精通学术讨论技巧和同伴协作方法。</p>
+                <div class="mt-auto space-y-3 pt-4 border-t border-outline-variant/30">
+                    <div class="flex justify-between items-center text-caption text-on-surface-variant">
+                        <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[18px]" data-icon="auto_stories">auto_stories</span> 20 章节</span>
+                        <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[18px]" data-icon="schedule">schedule</span> 1.5小时 学习时长</span>
+                    </div>
+                    <p class="text-[11px] uppercase tracking-wider font-bold text-outline">更新于 5小时前</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Story Card 4 -->
+        <div class="group relative bg-white rounded-[24px] overflow-hidden shadow-[0_8px_30px_rgba(0,0,0,0.06)] flex flex-col story-card-hover transition-all duration-300">
+            <div class="relative aspect-[3/4] overflow-hidden bg-surface-container">
+                <img class="w-full h-full object-cover card-image transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA2nVJ5751Zi_wVHruZs5SBL392sCsfi7Tri_6pojasIgPEDv9Yide7c8iJviWU0rzd2zquERVzOIGAubduVx5O7yyKoNvcRNIddxmrGmcy31C6ZKkbI7wBxlj3kRWTgC6G4h6bAgOtXCSDXBKQcb9awMDE4GZkbXZTq0SeEsJ-Ef3oWRXgbAt--ojCNIGHuGeckCR4X_uwETwXYeP-CYAejTa1XeR1kFmQmJsK8lVQzLslQiRrHe9BSovC2soPLT6zF8n_ONFDxaw">
+                <div class="absolute top-4 left-4">
+                    <span class="px-3 py-1 bg-white/90 backdrop-blur-sm rounded-lg text-label font-bold text-primary shadow-sm">B1 Intermediate</span>
+                </div>
+                <div class="action-overlay absolute inset-0 bg-black/40 flex flex-col items-center justify-center gap-3 p-6 glass-blur">
+                    <button class="w-full py-2.5 bg-white text-on-surface rounded-xl font-medium flex items-center justify-center gap-2 hover:bg-primary hover:text-white transition-all">
+                        <span class="material-symbols-outlined text-[20px]" data-icon="edit">edit</span> 编辑
+                    </button>
+                    <button class="w-full py-2.5 bg-white text-on-surface rounded-xl font-medium flex items-center justify-center gap-2 hover:bg-primary hover:text-white transition-all">
+                        <span class="material-symbols-outlined text-[20px]" data-icon="account_tree">account_tree</span> 管理章节
+                    </button>
+                    <div class="flex gap-3 w-full">
+                        <button class="flex-1 py-2.5 bg-white text-on-surface rounded-xl font-medium flex items-center justify-center gap-2 hover:bg-primary hover:text-white transition-all">
+                            <span class="material-symbols-outlined text-[20px]" data-icon="visibility">visibility</span> 预览
+                        </button>
+                        <button class="w-12 h-12 bg-error/10 text-error rounded-xl font-medium flex items-center justify-center hover:bg-error hover:text-white transition-all">
+                            <span class="material-symbols-outlined" data-icon="delete">delete</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="p-6 flex flex-col flex-grow">
+                <h3 class="font-h3 text-h3 text-on-surface mb-1 line-clamp-1">豪华酒店礼仪</h3>
+                <p class="font-body text-caption text-on-surface-variant mb-4 line-clamp-1">完善款待艺术，学习如何处理高标准的宾客服务请求。</p>
+                <div class="mt-auto space-y-3 pt-4 border-t border-outline-variant/30">
+                    <div class="flex justify-between items-center text-caption text-on-surface-variant">
+                        <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[18px]" data-icon="auto_stories">auto_stories</span> 10 章节</span>
+                        <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[18px]" data-icon="schedule">schedule</span> 40分钟 学习时长</span>
+                    </div>
+                    <p class="text-[11px] uppercase tracking-wider font-bold text-outline">更新于 昨天</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pagination / Load More -->
+    <div class="mt-16 flex flex-col items-center gap-4">
+        <button class="px-8 py-3 bg-white text-on-surface font-medium border border-[#ECECEC] rounded-full hover:border-primary hover:text-primary transition-all shadow-sm">
+            加载更多故事
+        </button>
+        <p class="text-caption text-outline">显示 24 个故事中的 4 个</p>
+    </div>
+</main>
+
+<!-- Footer -->
+
+
+<!-- Micro-interactions Script -->
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const filterButtons = document.querySelectorAll('button[class*="rounded-full"]');
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterButtons.forEach(b => {
+                    b.classList.remove('bg-primary', 'text-white');
+                    b.classList.add('bg-white', 'text-on-surface-variant', 'border-[#ECECEC]');
+                });
+                btn.classList.remove('bg-white', 'text-on-surface-variant', 'border-[#ECECEC]');
+                btn.classList.add('bg-primary', 'text-white');
+            });
+        });
+    });
+</script>
+
+
+
+</body></html>

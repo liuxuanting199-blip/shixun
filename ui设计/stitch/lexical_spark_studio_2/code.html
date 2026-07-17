@@ -1,0 +1,416 @@
+<!DOCTYPE html><html class="light" lang="zh-CN" style=""><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet"><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">try{
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-low": "#f6f3f5",
+                        "surface": "#fcf8fb",
+                        "background": "#fcf8fb",
+                        "outline": "#747686",
+                        "on-primary-container": "#fffbff",
+                        "on-tertiary": "#ffffff",
+                        "on-tertiary-fixed": "#002107",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-bright": "#fcf8fb",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed-dim": "#53e16f",
+                        "on-primary-fixed-variant": "#0039b5",
+                        "on-secondary-container": "#fffbff",
+                        "surface-container-high": "#eae7ea",
+                        "on-tertiary-container": "#f7fff2",
+                        "on-error": "#ffffff",
+                        "inverse-surface": "#303032",
+                        "primary-fixed-dim": "#b7c4ff",
+                        "on-surface": "#1b1b1d",
+                        "secondary-container": "#7857f8",
+                        "outline-variant": "#c4c5d6",
+                        "inverse-primary": "#b7c4ff",
+                        "tertiary-container": "#008733",
+                        "primary-container": "#456aea",
+                        "on-error-container": "#93000a",
+                        "tertiary": "#006b27",
+                        "on-secondary": "#ffffff",
+                        "inverse-on-surface": "#f3f0f2",
+                        "surface-container-highest": "#e4e2e4",
+                        "on-secondary-fixed-variant": "#4918c8",
+                        "on-secondary-fixed": "#1c0062",
+                        "surface-variant": "#e4e2e4",
+                        "primary": "#2650cf",
+                        "secondary-fixed-dim": "#cabeff",
+                        "error": "#ba1a1a",
+                        "surface-dim": "#dcd9dc",
+                        "primary-fixed": "#dce1ff",
+                        "on-tertiary-fixed-variant": "#00531c",
+                        "on-primary": "#ffffff",
+                        "surface-tint": "#2953d2",
+                        "secondary-fixed": "#e6deff",
+                        "tertiary-fixed": "#72fe88",
+                        "surface-container": "#f0edef",
+                        "on-primary-fixed": "#001551",
+                        "on-surface-variant": "#434654",
+                        "on-background": "#1b1b1d",
+                        "secondary": "#5f3add"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "nav_height": "72px",
+                        "margin_mobile": "16px",
+                        "page_max_width": "1440px",
+                        "margin_desktop": "40px",
+                        "content_max_width": "1200px",
+                        "base": "8px"
+                    },
+                    "fontFamily": {
+                        "label": ["Inter"], "h1": ["Inter"], "body": ["Inter"], "section-title": ["Inter"], "h2": ["Inter"], "caption": ["Inter"], "h3": ["Inter"], "h1-mobile": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label": ["12px", {"lineHeight": "1", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                        "h1": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "section-title": ["20px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                        "h2": ["26px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "caption": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "h3": ["22px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                        "h1-mobile": ["28px", {"lineHeight": "1.2", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    }catch(_e){}</script></head><body class="text-on-surface"><header class="fixed top-0 w-full h-[72px] bg-surface dark:bg-surface-container-high shadow-[0_8px_30px_rgba(0,0,0,0.06)] z-50">
+<div class="flex items-center justify-between px-margin_desktop max-w-page_max_width mx-auto h-full">
+<div class="flex items-center gap-8">
+<span class="font-h2 text-h2 font-bold text-primary dark:text-primary-fixed">Lexical Spark Studio</span>
+<nav class="hidden md:flex items-center gap-2">
+<a class="text-on-surface-variant hover:text-primary px-4 py-2 font-medium transition-colors hover:bg-primary-container/10 transition-all duration-200" href="#">控制面板</a>
+<a class="text-on-surface-variant hover:text-primary px-4 py-2 font-medium transition-colors hover:bg-primary-container/10 transition-all duration-200" href="#">内容库</a>
+<a class="bg-primary text-on-primary rounded-xl px-4 py-2 font-medium" href="#">编辑器</a>
+<a class="text-on-surface-variant hover:text-primary px-4 py-2 font-medium transition-colors hover:bg-primary-container/10 transition-all duration-200" href="#">用户管理</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-on-surface-variant p-2 hover:bg-surface-container rounded-full transition-colors" data-icon="notifications">notifications</button>
+<div class="w-10 h-10 rounded-full bg-surface-container overflow-hidden border border-outline-variant">
+<img alt="Admin Avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCD6M7mCyyUXRagS5i7RdQxBDzPqMzqjFHFUJJYz2IbrMRJ_hLqsA7_yOyJQaFAyi-L8s2inS9PVxnL3Q7ST-jis7wO8do3lazjSbkwayO6SVtDyF-YG43G-c6of8cAyWX7M9aE9bOv4x5g9HQ5S3m6giUMzI4C9lNSwlzG85X6Q7tH_bssaxjIElae1X7iVBd15X--1MSy_IpTrpGcynZ_PoMr2pN82LpWnb43ziod3UfZfZSl2NslJhsi0owQn0f4H9HJSWoTh34">
+</div>
+</div>
+</div>
+</header>
+<!-- Header (Shared Component: TopNavBar) -->
+<!-- Main Workspace -->
+<main class="max-w-page_max_width mx-auto px-margin_desktop grid grid-cols-12 gap-gutter items-start pt-[104px]">
+<!-- Left: Chapter List -->
+<aside class="col-span-12 lg:col-span-2 space-y-6">
+<div class="flex items-center justify-between px-2">
+<h3 class="font-section-title text-section-title">章节目录</h3>
+<button class="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center hover:bg-primary/20 transition-all" title="新增章节">
+<span class="material-symbols-outlined text-[20px]">add</span>
+</button>
+</div>
+<div class="space-y-2">
+<!-- Chapter Item -->
+<div class="flex items-center gap-3 p-3 bg-white rounded-xl shadow-sm border border-outline-variant/30 cursor-grab group">
+<span class="material-symbols-outlined text-outline-variant opacity-0 group-hover:opacity-100 transition-opacity">drag_indicator</span>
+<span class="font-medium text-primary">01</span>
+<span class="flex-1 text-on-surface-variant text-caption truncate">第01章：寂静之林</span>
+<span class="material-symbols-outlined text-error opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer">delete</span>
+</div>
+<!-- Active Chapter -->
+<div class="flex items-center gap-3 p-3 bg-primary/5 rounded-xl border border-primary/20 cursor-grab group">
+<span class="material-symbols-outlined text-primary/40">drag_indicator</span>
+<span class="font-medium text-primary">02</span>
+<span class="flex-1 text-on-surface font-semibold text-caption truncate">第02章：时光的回响</span>
+<span class="material-symbols-outlined text-error opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer">delete</span>
+</div>
+<!-- Other Chapters -->
+<div class="flex items-center gap-3 p-3 bg-white rounded-xl shadow-sm border border-outline-variant/30 cursor-grab group">
+<span class="material-symbols-outlined text-outline-variant opacity-0 group-hover:opacity-100 transition-opacity">drag_indicator</span>
+<span class="font-medium text-primary">03</span>
+<span class="flex-1 text-on-surface-variant text-caption truncate">第03章：午夜学者</span>
+<span class="material-symbols-outlined text-error opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer">delete</span>
+</div>
+<div class="flex items-center gap-3 p-3 bg-white rounded-xl shadow-sm border border-outline-variant/30 cursor-grab group">
+<span class="material-symbols-outlined text-outline-variant opacity-0 group-hover:opacity-100 transition-opacity">drag_indicator</span>
+<span class="font-medium text-primary">04</span>
+<span class="flex-1 text-on-surface-variant text-caption truncate">第04章：水晶之门</span>
+<span class="material-symbols-outlined text-error opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer">delete</span>
+</div>
+<div class="flex items-center gap-3 p-3 bg-white rounded-xl shadow-sm border border-outline-variant/30 cursor-grab group">
+<span class="material-symbols-outlined text-outline-variant opacity-0 group-hover:opacity-100 transition-opacity">drag_indicator</span>
+<span class="font-medium text-primary">05</span>
+<span class="flex-1 text-on-surface-variant text-caption truncate">第05章：最后的火花</span>
+<span class="material-symbols-outlined text-error opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer">delete</span>
+</div>
+</div>
+</aside>
+<!-- Middle: Content Editor -->
+<section class="col-span-12 lg:col-span-7 space-y-gutter">
+<!-- Top: Story Metadata Card -->
+<div class="bg-white rounded-[24px] p-8 shadow-[0_8px_30px_rgba(0,0,0,0.06)] border border-outline-variant/10">
+<div class="flex flex-col md:flex-row gap-8">
+<!-- Cover Upload -->
+<div class="w-32 h-44 rounded-xl bg-surface-container-low border-2 border-dashed border-outline-variant flex flex-col items-center justify-center text-on-surface-variant cursor-pointer hover:border-primary transition-colors group relative overflow-hidden">
+<span class="material-symbols-outlined text-3xl mb-2 group-hover:scale-110 transition-transform">cloud_upload</span>
+<span class="text-label">上传封面</span>
+<img class="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-10 transition-opacity" data-alt="A cinematic, high-end editorial book cover featuring an abstract 'spark' of purple and blue light on a deep navy background. Modern typography, minimalist layout, sharp focus, 3D rendered textures." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDuIvCohOZnkkvwNAofE_QUvi7AQ1bEPZf_gaYytVWrsKIC4UJPQ1fSPyJJTlQzkW8x_x0Tw0AAol-kQRhFY4vl5YEB70kLtxaAJHSLDlWMtbOaNoQFT9d9gchLjhi0qYp5f2wIRwq8ZIqURy929F6PP5jJTl6-gken0JSC_-JnzgpbkB9dYOWsgPgX93e-8v3wyV6hMuzpomCebjkqmUXR8oY0IGvZe829iCU1dpjlmzImeO1sRF0r6mnuVrOzGBhhVtO6WOjuK-A">
+</div>
+<!-- Form Fields -->
+<div class="flex-1 grid grid-cols-2 gap-4">
+<div class="col-span-2">
+<label class="font-label text-label text-on-surface-variant mb-2 block">故事标题</label>
+<input class="w-full h-[48px] px-4 rounded-[14px] border-[#ECECEC] focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all text-body" placeholder="时光的回响" type="text">
+</div>
+<div class="col-span-2">
+<label class="font-label text-label text-on-surface-variant mb-2 block">故事简介</label>
+<textarea class="w-full p-4 rounded-[14px] border-[#ECECEC] focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all text-body resize-none" placeholder="穿越宇宙语言结构的旅程..." rows="2"></textarea>
+</div>
+<div>
+<label class="font-label text-label text-on-surface-variant mb-2 block">CEFR 等级</label>
+<select class="w-full h-[48px] px-4 rounded-[14px] border-[#ECECEC] focus:ring-2 focus:ring-primary/20 focus:border-primary">
+<option>B2 - 中高级 (Upper Intermediate)</option>
+<option>C1 - 高级 (Advanced)</option>
+</select>
+</div>
+<div>
+<label class="font-label text-label text-on-surface-variant mb-2 block">预计学习时间</label>
+<input class="w-full h-[48px] px-4 rounded-[14px] border-[#ECECEC] focus:ring-2 focus:ring-primary/20 focus:border-primary" placeholder="15 分钟" type="text">
+</div>
+<div class="col-span-2">
+<label class="font-label text-label text-on-surface-variant mb-2 block">标签</label>
+<div class="flex flex-wrap gap-2">
+<span class="bg-primary/10 text-primary px-3 py-1 rounded-full text-caption font-medium">历史</span>
+<span class="bg-primary/10 text-primary px-3 py-1 rounded-full text-caption font-medium">哲学</span>
+<span class="bg-primary/10 text-primary px-3 py-1 rounded-full text-caption font-medium">高级</span>
+<button class="text-primary hover:underline text-caption font-medium">+ 添加标签</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom: Interactive Tabs -->
+<div class="bg-white rounded-[24px] shadow-[0_8px_30px_rgba(0,0,0,0.06)] border border-outline-variant/10 overflow-hidden">
+<div class="flex border-b border-outline-variant/30 bg-surface-container-low/30 overflow-x-auto">
+<button class="editor-tab-active px-8 py-4 font-medium text-caption flex items-center gap-2 whitespace-nowrap transition-all" id="tab-reading" onclick="switchTab('reading')">
+<span class="material-symbols-outlined text-[20px]">menu_book</span> 阅读
+                </button>
+<button class="px-8 py-4 font-medium text-caption text-on-surface-variant hover:text-primary flex items-center gap-2 whitespace-nowrap transition-all" id="tab-listening" onclick="switchTab('listening')">
+<span class="material-symbols-outlined text-[20px]">headset</span> 听力
+                </button>
+<button class="px-8 py-4 font-medium text-caption text-on-surface-variant hover:text-primary flex items-center gap-2 whitespace-nowrap transition-all" id="tab-vocabulary" onclick="switchTab('vocabulary')">
+<span class="material-symbols-outlined text-[20px]">translate</span> 词汇
+                </button>
+<button class="px-8 py-4 font-medium text-caption text-on-surface-variant hover:text-primary flex items-center gap-2 whitespace-nowrap transition-all" id="tab-speaking" onclick="switchTab('speaking')">
+<span class="material-symbols-outlined text-[20px]">record_voice_over</span> 口语
+                </button>
+<button class="px-8 py-4 font-medium text-caption text-on-surface-variant hover:text-primary flex items-center gap-2 whitespace-nowrap transition-all" id="tab-writing" onclick="switchTab('writing')">
+<span class="material-symbols-outlined text-[20px]">edit_note</span> 写作
+                </button>
+</div>
+<div class="p-8">
+<!-- Reading Tab Content -->
+<div class="tab-content space-y-6" id="content-reading">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div>
+<label class="font-label text-label text-on-surface-variant mb-2 block">英文正文</label>
+<textarea class="w-full p-4 rounded-[14px] border-[#ECECEC] focus:ring-2 focus:ring-primary/20 transition-all text-body" placeholder="在此输入英文正文..." rows="8"></textarea>
+</div>
+<div>
+<label class="font-label text-label text-on-surface-variant mb-2 block">中文翻译</label>
+<textarea class="w-full p-4 rounded-[14px] border-[#ECECEC] focus:ring-2 focus:ring-primary/20 transition-all text-body" placeholder="输入中文翻译..." rows="8"></textarea>
+</div>
+</div>
+<div class="space-y-4">
+<h4 class="font-section-title text-section-title">深度解析</h4>
+<div class="p-4 bg-surface-container-low rounded-xl space-y-4">
+<input class="w-full h-[48px] px-4 rounded-[14px] bg-white border-[#ECECEC]" placeholder="核心句 1: The architecture of silence defines the room." type="text">
+<textarea class="w-full p-4 rounded-[14px] bg-white border-[#ECECEC]" placeholder="文化背景：解释“沉默”在现代简约主义中的重要性..."></textarea>
+</div>
+</div>
+</div>
+<!-- Listening Tab Content (Hidden) -->
+<div class="tab-content hidden space-y-6" id="content-listening">
+<div class="flex items-center justify-between p-6 border-2 border-dashed border-outline-variant rounded-xl bg-surface">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-4xl text-primary">audio_file</span>
+<div>
+<p class="font-medium">Chapter_02_Echoes.mp3</p>
+<p class="text-label text-on-surface-variant">4.2 MB • 2分钟前上传</p>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="px-4 py-2 bg-primary/10 text-primary rounded-lg font-medium hover:bg-primary/20 transition-all">试听</button>
+<button class="px-4 py-2 bg-primary text-on-primary rounded-lg font-medium shadow-sm active:scale-95 transition-transform">替换文件</button>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<button class="flex items-center justify-center gap-2 p-4 border border-primary/20 rounded-xl hover:bg-primary/5 transition-all">
+<span class="material-symbols-outlined text-primary">subtitles</span> 上传字幕
+                        </button>
+<button class="flex items-center justify-center gap-2 p-4 bg-secondary-container text-on-primary-container rounded-xl hover:opacity-90 transition-all shadow-md">
+<span class="material-symbols-outlined">auto_awesome</span> 自动生成字幕 (AI)
+                        </button>
+</div>
+</div>
+<!-- Vocabulary Tab Content (Hidden) -->
+<div class="tab-content hidden" id="content-vocabulary">
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="border-b border-outline-variant/30">
+<th class="py-4 font-semibold text-caption text-on-surface-variant">单词</th>
+<th class="py-4 font-semibold text-caption text-on-surface-variant">音标</th>
+<th class="py-4 font-semibold text-caption text-on-surface-variant">释义</th>
+<th class="py-4 font-semibold text-caption text-on-surface-variant">例句</th>
+<th class="py-4 font-semibold text-caption text-on-surface-variant">操作</th>
+</tr>
+</thead>
+<tbody class="text-caption">
+<tr class="border-b border-outline-variant/10 hover:bg-surface-container-low transition-colors">
+<td class="py-4 font-bold text-primary">Ephemeral</td>
+<td class="py-4 text-on-surface-variant">/əˈfemərəl/</td>
+<td class="py-4">转瞬即逝的，短暂的。</td>
+<td class="py-4 italic">"Fashions are ephemeral."</td>
+<td class="py-4"><span class="material-symbols-outlined text-error cursor-pointer">delete</span></td>
+</tr>
+<tr class="border-b border-outline-variant/10 hover:bg-surface-container-low transition-colors">
+<td class="py-4 font-bold text-primary">Resonance</td>
+<td class="py-4 text-on-surface-variant">/ˈrezənəns/</td>
+<td class="py-4">引起共鸣的力量。</td>
+<td class="py-4 italic">"The poem has deep resonance."</td>
+<td class="py-4"><span class="material-symbols-outlined text-error cursor-pointer">delete</span></td>
+</tr>
+</tbody>
+</table>
+<button class="mt-6 w-full py-3 border border-dashed border-primary/40 rounded-xl text-primary font-medium hover:bg-primary/5 transition-all">
+                            + 添加新词汇
+                        </button>
+</div>
+</div>
+<!-- Speaking Tab Content (Hidden) -->
+<div class="tab-content hidden space-y-6" id="content-speaking">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<div class="p-4 bg-primary-container/5 rounded-xl border border-primary/10">
+<label class="text-label font-bold text-primary uppercase block mb-2">AI 角色</label>
+<input class="w-full bg-white border-outline-variant/30 rounded-lg" type="text" value="Lyra 教授">
+</div>
+<div class="md:col-span-2 p-4 bg-primary-container/5 rounded-xl border border-primary/10">
+<label class="text-label font-bold text-primary uppercase block mb-2">系统提示词 (Prompt)</label>
+<input class="w-full bg-white border-outline-variant/30 rounded-lg" type="text" value="你是一位专注于语言学的博学导师。态度要鼓励且充满好奇心。">
+</div>
+</div>
+<div class="space-y-4">
+<div class="p-6 bg-surface rounded-2xl border border-outline-variant/20 relative overflow-hidden">
+<div class="absolute top-0 left-0 w-1 h-full bg-secondary"></div>
+<label class="text-label font-bold text-secondary uppercase block mb-3">欢迎语</label>
+<textarea class="w-full bg-white border-outline-variant/20 rounded-xl p-4" rows="2">你好，学者。今天我们要探讨沉默中的回响。告诉我，你听到了什么？</textarea>
+</div>
+<div class="p-6 bg-surface rounded-2xl border border-outline-variant/20 relative overflow-hidden">
+<div class="absolute top-0 left-0 w-1 h-full bg-tertiary"></div>
+<label class="text-label font-bold text-tertiary uppercase block mb-3">结束语</label>
+<textarea class="w-full bg-white border-outline-variant/20 rounded-xl p-4" rows="2">非常精彩的观察。你已经找到了我所说的共鸣。下次见。</textarea>
+</div>
+</div>
+</div>
+<!-- Writing Tab Content (Hidden) -->
+<div class="tab-content hidden space-y-6" id="content-writing">
+<div class="space-y-4">
+<div>
+<label class="font-label text-label text-on-surface-variant mb-2 block">写作任务</label>
+<input class="w-full h-[48px] px-4 rounded-[14px] border-[#ECECEC]" placeholder="反思时间这一主题..." type="text">
+</div>
+<div>
+<label class="font-label text-label text-on-surface-variant mb-2 block">任务要求 (每行一个)</label>
+<textarea class="w-full p-4 rounded-[14px] border-[#ECECEC]" rows="3">至少 150 字
+使用至少 3 个新学词汇
+包含一个条件句</textarea>
+</div>
+<div>
+<label class="font-label text-label text-on-surface-variant mb-2 block">提示词模板 (AI 辅助)</label>
+<div class="grid grid-cols-2 gap-3">
+<button class="p-3 text-caption text-left bg-surface-container border border-outline-variant/20 rounded-xl hover:border-primary transition-all">创意拓展</button>
+<button class="p-3 text-caption text-left bg-surface-container border border-outline-variant/20 rounded-xl hover:border-primary transition-all">批判性分析</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Right: Story Settings -->
+<aside class="col-span-12 lg:col-span-3 space-y-gutter">
+<div class="bg-white rounded-[24px] p-6 shadow-[0_8px_30px_rgba(0,0,0,0.06)] border border-outline-variant/10 space-y-6">
+<h4 class="font-section-title text-section-title">故事配置</h4>
+<div class="space-y-4">
+<div>
+<label class="text-label text-on-surface-variant block mb-1">当前状态</label>
+<div class="flex items-center gap-2 text-secondary font-semibold">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+                        草稿中
+                    </div>
+</div>
+<div class="pt-4 border-t border-outline-variant/10">
+<label class="text-label text-on-surface-variant block mb-1">作者</label>
+<div class="flex items-center gap-3">
+<img class="w-8 h-8 rounded-full" data-alt="A small, circular avatar photo of a professional author, high-resolution portrait, focused and intellectual, with soft background lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC1k3Bs8M-a7j_D8KYSH9bZkrdtPS1i1HaU_NGXhfpIQy-sCuHtOjdqgqEklOmHjP71J6-qYWX65KUMiu6V-ojbpYU4rXPhZn7lqwknfQlwgTDU02q-QW5j6dD1yLpt_ZPXYy019oAA48j2jYwbIKuburZfMQ7aN0c0464ccZ31uBH42SFKy3CEMqntFP1gQPwK-9LveDxPKSwzglLQjJH0tZTd2RUCRgQ5rfRNdOud7IFYXfUZ8KTweFgGQv_HHdBfS5DEylNbJgM">
+<span class="font-medium">Marcus Aurelius</span>
+</div>
+</div>
+<div class="pt-4 border-t border-outline-variant/10">
+<label class="text-label text-on-surface-variant block mb-1">创建时间</label>
+<p class="text-body font-medium">2023年10月24日</p>
+</div>
+<div class="pt-4 border-t border-outline-variant/10">
+<label class="text-label text-on-surface-variant block mb-1">最后修改</label>
+<p class="text-body font-medium">刚刚</p>
+</div>
+</div>
+<div class="pt-6">
+<button class="w-full flex items-center justify-between p-4 bg-surface rounded-xl hover:bg-surface-variant transition-all text-on-surface-variant">
+<span class="">高级配置规则</span>
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- AI Insight Card -->
+<div class="bg-primary/5 rounded-[24px] p-6 border border-primary/10 relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-6xl text-primary" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</div>
+<h5 class="text-primary font-bold mb-2 flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">bolt</span> AI 洞察
+            </h5>
+<p class="text-caption text-on-surface-variant relative z-10">
+                您的阅读难度与 CEFR B2 完美匹配。考虑在词汇表中增加更多与“Ephemeral”相关的同义词。
+            </p>
+</div>
+</aside>
+</main>
+<!-- Bottom Fixed Action Bar -->
+
+<script class="">
+    function switchTab(tabId) {
+        // Hide all contents
+        document.querySelectorAll('.tab-content').forEach(content => {
+            content.classList.add('hidden');
+        });
+        // Show target content
+        document.getElementById('content-' + tabId).classList.remove('hidden');
+
+        // Reset tab styles
+        const tabButtons = ['reading', 'listening', 'vocabulary', 'speaking', 'writing'];
+        tabButtons.forEach(id => {
+            const btn = document.getElementById('tab-' + id);
+            btn.classList.remove('editor-tab-active');
+            btn.classList.add('text-on-surface-variant');
+        });
+
+        // Set active tab style
+        const activeBtn = document.getElementById</script>
+
+</body></html>

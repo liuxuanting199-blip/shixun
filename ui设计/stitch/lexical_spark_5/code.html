@@ -1,0 +1,564 @@
+<!DOCTYPE html><html class="light" lang="zh-CN"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet"><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">try{
+        try {
+            tailwind.config = {
+                darkMode: "class",
+                theme: {
+                    extend: {
+                        "colors": {
+                            "surface-bright": "#fcf8fb",
+                            "surface-container-low": "#f6f3f5",
+                            "on-error": "#ffffff",
+                            "background": "#fcf8fb",
+                            "outline-variant": "#c4c5d6",
+                            "on-tertiary-container": "#f7fff2",
+                            "on-error-container": "#93000a",
+                            "error-container": "#ffdad6",
+                            "inverse-surface": "#303032",
+                            "primary-fixed": "#dce1ff",
+                            "surface-container-highest": "#e4e2e4",
+                            "tertiary-container": "#008733",
+                            "primary-fixed-dim": "#b7c4ff",
+                            "surface-container-lowest": "#ffffff",
+                            "surface-container": "#f0edef",
+                            "on-surface-variant": "#434654",
+                            "error": "#ba1a1a",
+                            "secondary": "#5f3add",
+                            "on-tertiary": "#ffffff",
+                            "inverse-on-surface": "#f3f0f2",
+                            "tertiary": "#006b27",
+                            "secondary-container": "#7857f8",
+                            "outline": "#747686",
+                            "on-surface": "#1b1b1d",
+                            "on-secondary": "#ffffff",
+                            "surface-dim": "#dcd9dc",
+                            "surface": "#fcf8fb",
+                            "primary-container": "#456aea",
+                            "on-background": "#1b1b1d",
+                            "surface-tint": "#2953d2",
+                            "surface-container-high": "#eae7ea",
+                            "on-primary": "#ffffff",
+                            "primary": "#2650cf",
+                            "on-primary-container": "#fffbff",
+                            "brand-blue": "#5B6CFF"
+                        },
+                        "borderRadius": {
+                            "DEFAULT": "0.25rem",
+                            "lg": "0.5rem",
+                            "xl": "14px",
+                            "2xl": "20px",
+                            "3xl": "24px",
+                            "full": "9999px"
+                        },
+                        "spacing": {
+                            "nav_height": "72px",
+                            "base": "8px",
+                            "margin_mobile": "16px",
+                            "content_max_width": "1200px",
+                            "gutter": "24px",
+                            "page_max_width": "1440px",
+                            "margin_desktop": "40px"
+                        },
+                        "fontFamily": {
+                            "h1": ["Inter"],
+                            "h2": ["Inter"],
+                            "h3": ["Inter"],
+                            "body": ["Inter"],
+                            "label": ["Inter"]
+                        },
+                        "fontSize": {
+                            "h1": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                            "h2": ["26px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                            "h3": ["22px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                            "body": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                            "label": ["12px", {"lineHeight": "1", "letterSpacing": "0.02em", "fontWeight": "500"}]
+                        }
+                    }
+                }
+            }
+        } catch (_e) {}
+    }catch(_e){}</script></head><body class="antialiased bg-background">
+<!-- Top Navigation -->
+
+<main class="max-w-content_max_width mx-auto px-margin_desktop py-12 pt-6">
+<!-- Header Section -->
+<header class="mb-10">
+<h1 class="font-h1 text-h1 text-on-surface mb-2">生词本</h1>
+<p class="font-body text-on-surface-variant">所有学习过程中收藏的单词都会保存在这里。</p>
+</header>
+<!-- Search and Filters -->
+<section class="mb-8 space-y-4">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline text-2xl">search</span>
+<input class="w-full pl-14 pr-6 py-4 bg-white border border-outline-variant rounded-3xl focus:ring-2 focus:ring-brand-blue card-shadow text-body outline-none" placeholder="搜索生词..." type="text">
+</div>
+<div class="flex gap-2 overflow-x-auto pb-2 scrollbar-hide">
+<button class="px-6 py-2 rounded-full bg-brand-blue text-white font-medium text-label">全部</button>
+<button class="px-6 py-2 rounded-full bg-white text-on-surface-variant border border-outline-variant hover:border-brand-blue transition-colors text-label">阅读</button>
+<button class="px-6 py-2 rounded-full bg-white text-on-surface-variant border border-outline-variant hover:border-brand-blue transition-colors text-label">听力</button>
+<button class="px-6 py-2 rounded-full bg-white text-on-surface-variant border border-outline-variant hover:border-brand-blue transition-colors text-label">口语</button>
+<button class="px-6 py-2 rounded-full bg-white text-on-surface-variant border border-outline-variant hover:border-brand-blue transition-colors text-label">写作</button>
+</div>
+</section>
+<div class="flex flex-col lg:flex-row gap-gutter">
+<!-- Left Column: Word Cards -->
+<div class="w-full lg:w-8/12 space-y-4">
+<!-- Word Card 1 -->
+<div class="bg-white rounded-3xl border border-outline-variant p-6 card-shadow cursor-pointer transition-all hover:translate-y-[-2px] group overflow-hidden card-expanded" onclick="this.classList.toggle('card-expanded')">
+<div class="flex justify-between items-start">
+<div class="space-y-1">
+<div class="flex items-center gap-3">
+<h3 class="font-h3 text-h3 text-on-surface">Sublime</h3>
+<span class="px-2 py-0.5 rounded bg-surface-container text-outline text-[10px] font-bold uppercase">C2</span>
+</div>
+<div class="flex items-center gap-4 text-on-surface-variant font-body">
+<span class="">/səˈblaɪm/</span>
+<span class="italic opacity-60">adj.</span>
+<span class="font-medium text-brand-blue">宏伟的，壮丽的</span>
+</div>
+</div>
+<div class="text-right">
+<span class="text-label text-outline block whitespace-nowrap">收藏于</span>
+<span class="text-body font-medium text-on-surface-variant">Oct 24, 2023</span>
+</div>
+</div>
+<div class="expandable-content">
+<div class="pt-6 mt-6 border-t border-outline-variant space-y-4">
+<div>
+<h4 class="text-label uppercase tracking-wider text-outline mb-2">英文释义</h4>
+<p class="font-body text-on-surface">Of such excellence, grandeur, or beauty as to inspire great admiration and awe.</p>
+</div>
+<div>
+<h4 class="text-label uppercase tracking-wider text-outline mb-2">例句</h4>
+<p class="font-body text-on-surface italic">"The view from the top of the mountain was absolutely sublime."</p>
+</div>
+<div class="flex items-center gap-2 py-2 px-3 bg-surface-container-low rounded-xl w-fit">
+<span class="material-symbols-outlined text-sm text-outline">menu_book</span>
+<span class="text-label text-on-surface-variant font-medium">来源: 商务面试 第5章</span>
+</div>
+<div class="flex items-center justify-between pt-4">
+<div class="flex gap-3">
+<button class="flex items-center gap-2 px-4 py-2 bg-brand-blue/10 text-brand-blue rounded-xl font-medium text-label hover:bg-brand-blue/20 transition-colors">
+<span class="material-symbols-outlined text-lg">volume_up</span> 播放
+                                    </button>
+<button class="flex items-center gap-2 px-4 py-2 bg-brand-blue text-white rounded-xl font-medium text-label hover:shadow-lg transition-all">
+<span class="material-symbols-outlined text-lg">add_task</span> 加入复习
+                                    </button>
+</div>
+<button class="p-2 text-error hover:bg-error-container/20 rounded-xl transition-colors">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Word Card 2 -->
+<div class="bg-white rounded-3xl border border-outline-variant p-6 card-shadow cursor-pointer transition-all hover:translate-y-[-2px] group overflow-hidden" onclick="this.classList.toggle('card-expanded')">
+<div class="flex justify-between items-start">
+<div class="space-y-1">
+<div class="flex items-center gap-3">
+<h3 class="font-h3 text-h3 text-on-surface">Eloquent</h3>
+<span class="px-2 py-0.5 rounded bg-surface-container text-outline text-[10px] font-bold uppercase">B2</span>
+</div>
+<div class="flex items-center gap-4 text-on-surface-variant font-body">
+<span class="">/ˈɛləkwənt/</span>
+<span class="italic opacity-60">adj.</span>
+<span class="font-medium text-brand-blue">雄辩的，有口才的</span>
+</div>
+</div>
+<div class="text-right">
+<span class="text-label text-outline block whitespace-nowrap">收藏于</span>
+<span class="text-body font-medium text-on-surface-variant">Oct 22, 2023</span>
+</div>
+</div>
+<div class="expandable-content">
+<div class="pt-6 mt-6 border-t border-outline-variant space-y-4">
+<div>
+<h4 class="text-label uppercase tracking-wider text-outline mb-2">英文释义</h4>
+<p class="font-body text-on-surface">Fluent or persuasive in speaking or writing.</p>
+</div>
+<div class="">
+<h4 class="text-label uppercase tracking-wider text-outline mb-2">例句</h4>
+<p class="font-body text-on-surface italic">"His eloquent speech at the wedding left everyone in tears."</p>
+</div>
+<div class="flex items-center gap-2 py-2 px-3 bg-surface-container-low rounded-xl w-fit">
+<span class="material-symbols-outlined text-sm text-outline">menu_book</span>
+<span class="text-label text-on-surface-variant font-medium">来源: 公众演讲入门</span>
+</div>
+<div class="flex items-center justify-between pt-4">
+<div class="flex gap-3">
+<button class="flex items-center gap-2 px-4 py-2 bg-brand-blue/10 text-brand-blue rounded-xl font-medium text-label hover:bg-brand-blue/20 transition-colors">
+<span class="material-symbols-outlined text-lg">volume_up</span> 播放
+                                    </button>
+<button class="flex items-center gap-2 px-4 py-2 bg-brand-blue text-white rounded-xl font-medium text-label hover:shadow-lg transition-all">
+<span class="material-symbols-outlined text-lg">add_task</span> 加入复习
+                                    </button>
+</div>
+<button class="p-2 text-error hover:bg-error-container/20 rounded-xl transition-colors">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Word Card 3 -->
+<div class="bg-white rounded-3xl border border-outline-variant p-6 card-shadow cursor-pointer transition-all hover:translate-y-[-2px] group overflow-hidden" onclick="this.classList.toggle('card-expanded')">
+<div class="flex justify-between items-start">
+<div class="space-y-1">
+<div class="flex items-center gap-3">
+<h3 class="font-h3 text-h3 text-on-surface">Meticulous</h3>
+<span class="px-2 py-0.5 rounded bg-surface-container text-outline text-[10px] font-bold uppercase">C1</span>
+</div>
+<div class="flex items-center gap-4 text-on-surface-variant font-body">
+<span class="">/məˈtɪkjələs/</span>
+<span class="italic opacity-60">adj.</span>
+<span class="font-medium text-brand-blue">一丝不苟的</span>
+</div>
+</div>
+<div class="text-right">
+<span class="text-label text-outline block whitespace-nowrap">收藏于</span>
+<span class="text-body font-medium text-on-surface-variant">Oct 20, 2023</span>
+</div>
+</div>
+<div class="expandable-content">
+<div class="pt-6 mt-6 border-t border-outline-variant space-y-4">
+<div>
+<h4 class="text-label uppercase tracking-wider text-outline mb-2">英文释义</h4>
+<p class="font-body text-on-surface">Showing great attention to detail; very careful and precise.</p>
+</div>
+<div>
+<h4 class="text-label uppercase tracking-wider text-outline mb-2">例句</h4>
+<p class="font-body text-on-surface italic">"The design was meticulous, with every pixel carefully considered."</p>
+</div>
+<div class="flex items-center gap-2 py-2 px-3 bg-surface-container-low rounded-xl w-fit">
+<span class="material-symbols-outlined text-sm text-outline">menu_book</span>
+<span class="text-label text-on-surface-variant font-medium">来源: UX 设计工作坊</span>
+</div>
+<div class="flex items-center justify-between pt-4">
+<div class="flex gap-3">
+<button class="flex items-center gap-2 px-4 py-2 bg-brand-blue/10 text-brand-blue rounded-xl font-medium text-label hover:bg-brand-blue/20 transition-colors">
+<span class="material-symbols-outlined text-lg">volume_up</span> 播放
+                                    </button>
+<button class="flex items-center gap-2 px-4 py-2 bg-brand-blue text-white rounded-xl font-medium text-label hover:shadow-lg transition-all">
+<span class="material-symbols-outlined text-lg">add_task</span> 加入复习
+                                    </button>
+</div>
+<button class="p-2 text-error hover:bg-error-container/20 rounded-xl transition-colors">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Word Card 4 -->
+<div class="bg-white rounded-3xl border border-outline-variant p-6 card-shadow cursor-pointer transition-all hover:translate-y-[-2px] group overflow-hidden" onclick="this.classList.toggle('card-expanded')">
+<div class="flex justify-between items-start">
+<div class="space-y-1">
+<div class="flex items-center gap-3">
+<h3 class="font-h3 text-h3 text-on-surface">Tenacious</h3>
+<span class="px-2 py-0.5 rounded bg-surface-container text-outline text-[10px] font-bold uppercase">C1</span>
+</div>
+<div class="flex items-center gap-4 text-on-surface-variant font-body">
+<span class="">/təˈneɪ.ʃəs/</span>
+<span class="italic opacity-60">adj.</span>
+<span class="font-medium text-brand-blue">顽强的，固执的</span>
+</div>
+</div>
+<div class="text-right">
+<span class="text-label text-outline block whitespace-nowrap">收藏于</span>
+<span class="text-body font-medium text-on-surface-variant">Oct 18, 2023</span>
+</div>
+</div>
+<div class="expandable-content">
+<div class="pt-6 mt-6 border-t border-outline-variant space-y-4">
+<div>
+<h4 class="text-label uppercase tracking-wider text-outline mb-2">英文释义</h4>
+<p class="font-body text-on-surface">Tending to keep a firm hold of something; clinging or adhering closely.</p>
+</div>
+<div>
+<h4 class="text-label uppercase tracking-wider text-outline mb-2">例句</h4>
+<p class="font-body text-on-surface italic">"She is a tenacious advocate for human rights."</p>
+</div>
+<div class="flex items-center gap-2 py-2 px-3 bg-surface-container-low rounded-xl w-fit">
+<span class="material-symbols-outlined text-sm text-outline">menu_book</span>
+<span class="text-label text-on-surface-variant font-medium">来源: 职场英语进阶</span>
+</div>
+<div class="flex items-center justify-between pt-4">
+<div class="flex gap-3">
+<button class="flex items-center gap-2 px-4 py-2 bg-brand-blue/10 text-brand-blue rounded-xl font-medium text-label hover:bg-brand-blue/20 transition-colors">
+<span class="material-symbols-outlined text-lg">volume_up</span> 播放
+                                    </button>
+<button class="flex items-center gap-2 px-4 py-2 bg-brand-blue text-white rounded-xl font-medium text-label hover:shadow-lg transition-all">
+<span class="material-symbols-outlined text-lg">add_task</span> 加入复习
+                                    </button>
+</div>
+<button class="p-2 text-error hover:bg-error-container/20 rounded-xl transition-colors">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Word Card 5 -->
+<div class="bg-white rounded-3xl border border-outline-variant p-6 card-shadow cursor-pointer transition-all hover:translate-y-[-2px] group overflow-hidden" onclick="this.classList.toggle('card-expanded')">
+<div class="flex justify-between items-start">
+<div class="space-y-1">
+<div class="flex items-center gap-3">
+<h3 class="font-h3 text-h3 text-on-surface">Exquisite</h3>
+<span class="px-2 py-0.5 rounded bg-surface-container text-outline text-[10px] font-bold uppercase">C2</span>
+</div>
+<div class="flex items-center gap-4 text-on-surface-variant font-body">
+<span class="">/ɪkˈskwɪz.ɪt/</span>
+<span class="italic opacity-60">adj.</span>
+<span class="font-medium text-brand-blue">精致的，细腻的</span>
+</div>
+</div>
+<div class="text-right">
+<span class="text-label text-outline block whitespace-nowrap">收藏于</span>
+<span class="text-body font-medium text-on-surface-variant">Oct 15, 2023</span>
+</div>
+</div>
+<div class="expandable-content">
+<div class="pt-6 mt-6 border-t border-outline-variant space-y-4">
+<div>
+<h4 class="text-label uppercase tracking-wider text-outline mb-2">英文释义</h4>
+<p class="font-body text-on-surface">Extremely beautiful and, typically, delicate.</p>
+</div>
+<div>
+<h4 class="text-label uppercase tracking-wider text-outline mb-2">例句</h4>
+<p class="font-body text-on-surface italic">"The craftsmanship of the watch was exquisite."</p>
+</div>
+<div class="flex items-center gap-2 py-2 px-3 bg-surface-container-low rounded-xl w-fit">
+<span class="material-symbols-outlined text-sm text-outline">menu_book</span>
+<span class="text-label text-on-surface-variant font-medium">来源: 艺术鉴赏入门</span>
+</div>
+<div class="flex items-center justify-between pt-4">
+<div class="flex gap-3">
+<button class="flex items-center gap-2 px-4 py-2 bg-brand-blue/10 text-brand-blue rounded-xl font-medium text-label hover:bg-brand-blue/20 transition-colors">
+<span class="material-symbols-outlined text-lg">volume_up</span> 播放
+                                    </button>
+<button class="flex items-center gap-2 px-4 py-2 bg-brand-blue text-white rounded-xl font-medium text-label hover:shadow-lg transition-all">
+<span class="material-symbols-outlined text-lg">add_task</span> 加入复习
+                                    </button>
+</div>
+<button class="p-2 text-error hover:bg-error-container/20 rounded-xl transition-colors">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Word Card 6 -->
+<div class="bg-white rounded-3xl border border-outline-variant p-6 card-shadow cursor-pointer transition-all hover:translate-y-[-2px] group overflow-hidden" onclick="this.classList.toggle('card-expanded')">
+<div class="flex justify-between items-start">
+<div class="space-y-1">
+<div class="flex items-center gap-3">
+<h3 class="font-h3 text-h3 text-on-surface">Resilient</h3>
+<span class="px-2 py-0.5 rounded bg-surface-container text-outline text-[10px] font-bold uppercase">B2</span>
+</div>
+<div class="flex items-center gap-4 text-on-surface-variant font-body">
+<span class="">/rɪˈzɪl.i.ənt/</span>
+<span class="italic opacity-60">adj.</span>
+<span class="font-medium text-brand-blue">有弹性的，能迅速恢复的</span>
+</div>
+</div>
+<div class="text-right">
+<span class="text-label text-outline block whitespace-nowrap">收藏于</span>
+<span class="text-body font-medium text-on-surface-variant">Oct 12, 2023</span>
+</div>
+</div>
+<div class="expandable-content">
+<div class="pt-6 mt-6 border-t border-outline-variant space-y-4">
+<div>
+<h4 class="text-label uppercase tracking-wider text-outline mb-2">英文释义</h4>
+<p class="font-body text-on-surface">Able to withstand or recover quickly from difficult conditions.</p>
+</div>
+<div>
+<h4 class="text-label uppercase tracking-wider text-outline mb-2">例句</h4>
+<p class="font-body text-on-surface italic">"Babies are surprisingly resilient to minor illnesses."</p>
+</div>
+<div class="flex items-center gap-2 py-2 px-3 bg-surface-container-low rounded-xl w-fit">
+<span class="material-symbols-outlined text-sm text-outline">menu_book</span>
+<span class="text-label text-on-surface-variant font-medium">来源: 心理健康讲座</span>
+</div>
+<div class="flex items-center justify-between pt-4">
+<div class="flex gap-3">
+<button class="flex items-center gap-2 px-4 py-2 bg-brand-blue/10 text-brand-blue rounded-xl font-medium text-label hover:bg-brand-blue/20 transition-colors">
+<span class="material-symbols-outlined text-lg">volume_up</span> 播放
+                                    </button>
+<button class="flex items-center gap-2 px-4 py-2 bg-brand-blue text-white rounded-xl font-medium text-label hover:shadow-lg transition-all">
+<span class="material-symbols-outlined text-lg">add_task</span> 加入复习
+                                    </button>
+</div>
+<button class="p-2 text-error hover:bg-error-container/20 rounded-xl transition-colors">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Word Card 7 -->
+<div class="bg-white rounded-3xl border border-outline-variant p-6 card-shadow cursor-pointer transition-all hover:translate-y-[-2px] group overflow-hidden" onclick="this.classList.toggle('card-expanded')">
+<div class="flex justify-between items-start">
+<div class="space-y-1">
+<div class="flex items-center gap-3">
+<h3 class="font-h3 text-h3 text-on-surface">Ambiguous</h3>
+<span class="px-2 py-0.5 rounded bg-surface-container text-outline text-[10px] font-bold uppercase">C1</span>
+</div>
+<div class="flex items-center gap-4 text-on-surface-variant font-body">
+<span class="">/æmˈbɪɡ.ju.əs/</span>
+<span class="italic opacity-60">adj.</span>
+<span class="font-medium text-brand-blue">模棱两可的，含糊的</span>
+</div>
+</div>
+<div class="text-right">
+<span class="text-label text-outline block whitespace-nowrap">收藏于</span>
+<span class="text-body font-medium text-on-surface-variant">Oct 10, 2023</span>
+</div>
+</div>
+<div class="expandable-content">
+<div class="pt-6 mt-6 border-t border-outline-variant space-y-4">
+<div>
+<h4 class="text-label uppercase tracking-wider text-outline mb-2">英文释义</h4>
+<p class="font-body text-on-surface">Open to more than one interpretation; not having one obvious meaning.</p>
+</div>
+<div>
+<h4 class="text-label uppercase tracking-wider text-outline mb-2">例句</h4>
+<p class="font-body text-on-surface italic">"The wording of the agreement was deliberately ambiguous."</p>
+</div>
+<div class="flex items-center gap-2 py-2 px-3 bg-surface-container-low rounded-xl w-fit">
+<span class="material-symbols-outlined text-sm text-outline">menu_book</span>
+<span class="text-label text-on-surface-variant font-medium">来源: 法律英语基础</span>
+</div>
+<div class="flex items-center justify-between pt-4">
+<div class="flex gap-3">
+<button class="flex items-center gap-2 px-4 py-2 bg-brand-blue/10 text-brand-blue rounded-xl font-medium text-label hover:bg-brand-blue/20 transition-colors">
+<span class="material-symbols-outlined text-lg" data-original-icon="volume_">volume_up</span> 播放
+                                    </button>
+<button class="flex items-center gap-2 px-4 py-2 bg-brand-blue text-white rounded-xl font-medium text-label hover:shadow-lg transition-all">
+<span class="material-symbols-outlined text-lg">add_task</span> 加入复习
+                                    </button>
+</div>
+<button class="p-2 text-error hover:bg-error-container/20 rounded-xl transition-colors">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Word Card 8 -->
+<div class="bg-white rounded-3xl border border-outline-variant p-6 card-shadow cursor-pointer transition-all hover:translate-y-[-2px] group overflow-hidden" onclick="this.classList.toggle('card-expanded')">
+<div class="flex justify-between items-start">
+<div class="space-y-1">
+<div class="flex items-center gap-3">
+<h3 class="font-h3 text-h3 text-on-surface">Profound</h3>
+<span class="px-2 py-0.5 rounded bg-surface-container text-outline text-[10px] font-bold uppercase">C2</span>
+</div>
+<div class="flex items-center gap-4 text-on-surface-variant font-body">
+<span class="">/prəˈfaʊnd/</span>
+<span class="italic opacity-60">adj.</span>
+<span class="font-medium text-brand-blue">深厚的，意义深远的</span>
+</div>
+</div>
+<div class="text-right">
+<span class="text-label text-outline block whitespace-nowrap">收藏于</span>
+<span class="text-body font-medium text-on-surface-variant">Oct 08, 2023</span>
+</div>
+</div>
+<div class="expandable-content">
+<div class="pt-6 mt-6 border-t border-outline-variant space-y-4">
+<div>
+<h4 class="text-label uppercase tracking-wider text-outline mb-2">英文释义</h4>
+<p class="font-body text-on-surface">Very great or intense; having or showing great knowledge or insight.</p>
+</div>
+<div>
+<h4 class="text-label uppercase tracking-wider text-outline mb-2">例句</h4>
+<p class="font-body text-on-surface italic">"The discovery had a profound effect on scientific thought."</p>
+</div>
+<div class="flex items-center gap-2 py-2 px-3 bg-surface-container-low rounded-xl w-fit">
+<span class="material-symbols-outlined text-sm text-outline">menu_book</span>
+<span class="text-label text-on-surface-variant font-medium">来源: 哲学导论</span>
+</div>
+<div class="flex items-center justify-between pt-4">
+<div class="flex gap-3">
+<button class="flex items-center gap-2 px-4 py-2 bg-brand-blue/10 text-brand-blue rounded-xl font-medium text-label hover:bg-brand-blue/20 transition-colors">
+<span class="material-symbols-outlined text-lg">volume_up</span> 播放
+                                    </button>
+<button class="flex items-center gap-2 px-4 py-2 bg-brand-blue text-white rounded-xl font-medium text-label hover:shadow-lg transition-all">
+<span class="material-symbols-outlined text-lg">add_task</span> 加入复习
+                                    </button>
+</div>
+<button class="p-2 text-error hover:bg-error-container/20 rounded-xl transition-colors">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Sidebar Stats -->
+<aside class="w-full lg:w-4/12 space-y-6">
+<!-- Learning Stats Card -->
+<div class="bg-white rounded-3xl border border-outline-variant p-8 card-shadow sticky top-[100px]">
+<h2 class="font-h3 text-h3 text-on-surface mb-6">学习统计</h2>
+<div class="grid grid-cols-2 gap-y-8 gap-x-4 mb-10">
+<div>
+<span class="text-label text-outline block mb-1">单词总数</span>
+<span class="text-h2 font-bold text-on-surface">1,284</span>
+</div>
+<div>
+<span class="text-label text-outline block mb-1">今日新增</span>
+<span class="text-h2 font-bold text-brand-blue">+12</span>
+</div>
+<div>
+<span class="text-label text-outline block mb-1">本周复习</span>
+<span class="text-h2 font-bold text-on-surface">86</span>
+</div>
+<div>
+<span class="text-label text-outline block mb-1">掌握率</span>
+<span class="text-h2 font-bold text-tertiary">92%</span>
+</div>
+</div>
+<!-- Progress Visualization -->
+<div class="space-y-3 mb-10">
+<div class="flex justify-between items-end">
+<span class="text-label font-medium text-on-surface-variant">每日目标进度</span>
+<span class="text-label font-bold text-brand-blue">80%</span>
+</div>
+<div class="h-2 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-brand-blue rounded-full" style="width: 80%"></div>
+</div>
+</div>
+<button class="w-full h-12 bg-brand-blue text-white rounded-full font-bold flex items-center justify-center gap-2 hover:opacity-90 active:scale-[0.98] transition-all shadow-lg shadow-brand-blue/20">
+                        开启今日复习
+                        <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+<!-- AI Recommendation -->
+<div class="mt-8 p-4 bg-secondary-container/5 rounded-2xl border border-secondary-container/10 flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1">auto_awesome</span>
+<div>
+<p class="text-label font-bold text-secondary mb-1">AI 学习建议</p>
+<p class="text-[11px] leading-relaxed text-on-surface-variant">"Sublime" 和 "Eloquent" 常在文学语境中共同出现。尝试将它们作为一组近义词进行复习，效果更佳！</p>
+</div>
+</div>
+</div>
+</aside>
+</div>
+</main>
+<script class="">
+        // Simple micro-interaction for playing pronunciation
+        document.querySelectorAll('button').forEach(btn => {
+            if(btn.innerText.includes('播放')) {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const icon = btn.querySelector('.material-symbols-outlined');
+                    const originalIcon = icon.textContent;
+                    icon.textContent = 'pause';
+                    setTimeout(() => {
+                        icon.textContent = originalIcon;
+                    }, 1000);
+                });
+            }
+        });
+    </script>
+
+</body></html>

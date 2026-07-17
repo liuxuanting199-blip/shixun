@@ -1,0 +1,167 @@
+<!DOCTYPE html><html class="light" lang="zh-CN" style=""><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet"><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">try{
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-bright": "#fcf8fb",
+                      "surface-container-low": "#f6f3f5",
+                      "on-error": "#ffffff",
+                      "background": "#fcf8fb",
+                      "outline-variant": "#c4c5d6",
+                      "on-tertiary-container": "#f7fff2",
+                      "on-error-container": "#93000a",
+                      "error-container": "#ffdad6",
+                      "inverse-surface": "#303032",
+                      "primary-fixed": "#dce1ff",
+                      "tertiary-fixed-dim": "#53e16f",
+                      "surface-container-highest": "#e4e2e4",
+                      "tertiary-container": "#008733",
+                      "primary-fixed-dim": "#b7c4ff",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-container": "#f0edef",
+                      "on-surface-variant": "#434654",
+                      "error": "#ba1a1a",
+                      "secondary-fixed": "#e6deff",
+                      "secondary": "#5f3add",
+                      "on-tertiary": "#ffffff",
+                      "inverse-on-surface": "#f3f0f2",
+                      "tertiary": "#006b27",
+                      "secondary-container": "#7857f8",
+                      "outline": "#747686",
+                      "on-surface": "#1b1b1d",
+                      "on-secondary": "#ffffff",
+                      "surface-dim": "#dcd9dc",
+                      "surface": "#fcf8fb",
+                      "primary-container": "#456aea",
+                      "on-background": "#1b1b1d",
+                      "surface-tint": "#2953d2",
+                      "primary": "#5B6CFF",
+                      "on-primary-container": "#fffbff",
+                      "inverse-primary": "#b7c4ff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px",
+                      "card": "24px"
+              },
+              "spacing": {
+                      "nav_height": "72px",
+                      "base": "8px",
+                      "margin_mobile": "16px",
+                      "content_max_width": "1200px",
+                      "gutter": "24px",
+                      "page_max_width": "1440px",
+                      "margin_desktop": "40px"
+              },
+              "fontFamily": {
+                      "h1": ["Inter"],
+                      "h2": ["Inter"],
+                      "h3": ["Inter"],
+                      "body": ["Inter"],
+                      "caption": ["Inter"]
+              },
+              "fontSize": {
+                      "h1": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "h2": ["26px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "h3": ["22px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                      "body": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "caption": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+    }catch(_e){}</script></head><body class="bg-surface-bright text-on-surface">
+    <!-- Top Navigation Bar (Shared Component) -->
+    
+
+    <main class="min-h-screen flex flex-col items-center justify-center px-margin_mobile">
+        <!-- State Switcher (Demo Purposes) -->
+        
+
+        <!-- 1. 404 Page (Main Layout Focus) -->
+        <section class="state-container active w-full max-w-content_max_width flex flex-col md:flex-row items-center justify-center gap-16 py-12" id="state-404">
+            <div class="flex-1 flex flex-col items-center md:items-start text-center md:text-left space-y-6">
+                <div class="bg-primary/10 text-primary px-4 py-1 rounded-full font-label text-label uppercase tracking-widest">错误代码</div>
+                <h1 class="font-h1 text-[120px] font-extrabold text-primary leading-none tracking-tighter opacity-10 select-none absolute -top-10 -left-10 hidden md:block">404</h1>
+                <h1 class="font-h1 text-h1 text-on-surface">页面未找到</h1>
+                <p class="font-body text-body text-on-surface-variant max-w-md">抱歉，您访问的页面不存在或已被移除。</p>
+                <div class="flex flex-col sm:flex-row gap-4 pt-4 w-full sm:w-auto">
+                    <button class="h-12 px-8 bg-primary text-white font-body rounded-[14px] hover:shadow-lg transition-all duration-300">返回首页</button>
+                    <button class="h-12 px-8 border border-primary text-primary font-body rounded-[14px] bg-white hover:bg-primary/5 transition-all duration-300">探索故事</button>
+                </div>
+            </div>
+            <div class="flex-1 w-full max-w-[500px]">
+                <div class="aspect-square bg-surface-container rounded-card overflow-hidden relative group">
+                    <div class="absolute inset-0 bg-gradient-to-tr from-primary/5 to-transparent opacity-50"></div>
+                    <img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700" alt="Sophisticated digital render" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBKw_d5T1GVhg591Gux7aGTUXFY_dyxUqbadY2MXHPwsWb3YoOXwBlAjtq3hLNW0ru1FsZIBLPfuKz0oLffB8hL9tyHgtkT_oX8Cvsex7lYML3365H8FOMUNj5wSMw6aEtQW8U59huugpnCLhe7opmPxe2LS-Rw9FHIKQwKNtvN2gwD1bZRoXilDsxL5OkBqCJCAphya7Wd0OPC6E3lUzGkcMf9K_luLwDprfjsFhpDRu_cYWikOef6tO5TQlW1oTB1kvmr3dWCOEw">
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <span class="material-symbols-outlined text-[120px] text-primary/20">search_off</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Empty State -->
+        <section class="state-container w-full max-w-lg flex flex-col items-center text-center space-y-8 py-12" id="state-empty">
+            <div class="relative w-64 h-64 flex items-center justify-center">
+                <div class="absolute inset-0 bg-primary/5 rounded-full scale-95 animate-pulse"></div>
+                <div class="w-48 h-48 bg-white rounded-card shadow-xl border border-outline-variant/30 flex items-center justify-center rotate-3 transform transition-transform hover:rotate-0">
+                    <span class="material-symbols-outlined text-primary text-6xl">auto_stories</span>
+                </div>
+                <div class="absolute -bottom-2 -right-2 w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center">
+                    <span class="material-symbols-outlined text-primary">add</span>
+                </div>
+            </div>
+            <div class="space-y-3">
+                <h2 class="font-h2 text-h2 text-on-surface">暂无内容</h2>
+                <p class="font-body text-body text-on-surface-variant">还没有收藏的故事，开始你的第一个探索吧。</p>
+            </div>
+            <button class="h-12 px-10 bg-primary text-white font-body rounded-[14px] hover:shadow-lg transition-all duration-300 flex items-center gap-2">
+                <span class="material-symbols-outlined text-[20px]">explore</span>
+                探索故事
+            </button>
+        </section>
+
+        <!-- 3. Network Error -->
+        <section class="state-container w-full max-w-2xl bg-white p-12 rounded-card shadow-sm border border-outline-variant flex flex-col items-center text-center space-y-8" id="state-error">
+            <div class="w-20 h-20 rounded-full bg-primary/10 flex items-center justify-center">
+                <span class="material-symbols-outlined text-primary text-4xl">wifi_off</span>
+            </div>
+            <div class="space-y-4">
+                <h2 class="font-h2 text-h2 text-on-surface">连接失败</h2>
+                <p class="font-body text-body text-on-surface-variant max-w-md">网络连接出现问题，请检查您的网络设置后重试。</p>
+            </div>
+            <div class="flex gap-4 w-full max-w-sm">
+                <button class="flex-1 h-12 bg-primary text-white font-body rounded-[14px] hover:shadow-lg transition-all duration-300">重试</button>
+                <button class="flex-1 h-12 border border-outline text-on-surface-variant font-body rounded-[14px] hover:bg-surface-container-low transition-all duration-300">返回首页</button>
+            </div>
+            <div class="pt-4 flex items-center gap-2 text-primary/60 font-caption">
+                <span class="w-2 h-2 rounded-full bg-primary/40 animate-ping"></span>
+                系统状态：运行正常
+            </div>
+        </section>
+    </main>
+
+    <script class="">
+        function showState(stateId) {
+            // Hide all
+            document.querySelectorAll('.state-container').forEach(el => {
+                el.classList.remove('active');
+            });
+            // Reset buttons
+            document.querySelectorAll('[id^="btn-"]').forEach(btn => {
+                btn.classList.remove('bg-white', 'shadow-sm', 'font-bold');
+                btn.classList.add('text-on-surface-variant');
+            });
+
+            // Show selected
+            const activeEl = document.getElementById('state-' + stateId);
+            if (activeEl) activeEl.classList.add('active');
+
+            const activeBtn = document.getElementById('btn-' + stateId);
+            if (activeBtn) {
+                activeBtn.classList.add('bg-white', 'shadow-sm', 'font-bold');
+                activeBtn.classList.remove('text-on-</script></body></html>

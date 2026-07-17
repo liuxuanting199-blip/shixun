@@ -1,0 +1,338 @@
+<!DOCTYPE html><html class="light" lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Lexical Spark - 仪表盘</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet">
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed": "#001551",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed": "#002107",
+                        "inverse-primary": "#b7c4ff",
+                        "on-tertiary-container": "#f7fff2",
+                        "outline-variant": "#c4c5d6",
+                        "on-background": "#1b1b1d",
+                        "surface-container": "#f0edef",
+                        "secondary-container": "#7857f8",
+                        "on-error": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "primary-container": "#456aea",
+                        "surface-container-high": "#eae7ea",
+                        "tertiary-fixed-dim": "#53e16f",
+                        "inverse-surface": "#303032",
+                        "primary-fixed": "#dce1ff",
+                        "surface-variant": "#e4e2e4",
+                        "primary-fixed-dim": "#b7c4ff",
+                        "primary": "#2650cf",
+                        "on-secondary-container": "#fffbff",
+                        "on-secondary-fixed": "#1c0062",
+                        "on-primary-fixed-variant": "#0039b5",
+                        "surface-bright": "#fcf8fb",
+                        "error": "#ba1a1a",
+                        "background": "#fcf8fb",
+                        "surface-dim": "#dcd9dc",
+                        "inverse-on-surface": "#f3f0f2",
+                        "tertiary-container": "#008733",
+                        "error-container": "#ffdad6",
+                        "outline": "#747686",
+                        "secondary-fixed-dim": "#cabeff",
+                        "surface-container-low": "#f6f3f5",
+                        "on-secondary": "#ffffff",
+                        "on-primary-container": "#fffbff",
+                        "on-tertiary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#00531c",
+                        "secondary": "#5f3add",
+                        "on-primary": "#ffffff",
+                        "surface": "#fcf8fb",
+                        "on-surface": "#1b1b1d",
+                        "on-secondary-fixed-variant": "#4918c8",
+                        "tertiary": "#006b27",
+                        "surface-container-highest": "#e4e2e4",
+                        "tertiary-fixed": "#72fe88",
+                        "secondary-fixed": "#e6deff",
+                        "surface-tint": "#2953d2",
+                        "on-surface-variant": "#434654"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "nav_height": "72px",
+                        "base": "8px",
+                        "content_max_width": "1200px",
+                        "margin_desktop": "40px",
+                        "margin_mobile": "16px",
+                        "page_max_width": "1440px"
+                    },
+                    "fontFamily": {
+                        "h1": ["Inter"],
+                        "label": ["Inter"],
+                        "caption": ["Inter"],
+                        "h1-mobile": ["Inter"],
+                        "h3": ["Inter"],
+                        "h2": ["Inter"],
+                        "body": ["Inter"],
+                        "section-title": ["Inter"]
+                    },
+                    "fontSize": {
+                        "h1": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label": ["12px", { "lineHeight": "1", "letterSpacing": "0.02em", "fontWeight": "500" }],
+                        "caption": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "h1-mobile": ["28px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "h3": ["22px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "h2": ["26px", { "lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "section-title": ["20px", { "lineHeight": "1.4", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .glass-card { background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(12px); border: 1px solid #ECECEC; }
+        .ai-glow { box-shadow: 0 0 20px rgba(120, 87, 248, 0.2); }
+    </style>
+</head>
+<body class="bg-background text-on-background antialiased min-h-screen flex flex-col">
+<!-- TopNavBar from JSON -->
+<header class="sticky top-0 w-full h-[72px] bg-surface border-b border-outline-variant shadow-sm z-50">
+<div class="flex justify-between items-center h-full px-margin_mobile md:px-margin_desktop max-w-content_max_width mx-auto">
+<!-- Brand -->
+<div class="font-h3 text-h3 font-bold text-primary">Lexical Spark</div>
+<!-- Desktop Navigation -->
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-primary font-bold border-b-2 border-primary pb-1 font-body text-body hover:bg-surface-container-low transition-all" href="#">首页</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body text-body hover:bg-surface-container-low transition-all" href="#">故事中心</a>
+
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body text-body hover:bg-surface-container-low transition-all" href="#">个人中心</a>
+</nav>
+<!-- Actions -->
+<div class="flex items-center gap-4">
+<button class="p-2 text-on-surface-variant hover:text-primary hover:bg-surface-container-low rounded-full transition-all flex items-center justify-center">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">notifications</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden bg-surface-variant border border-outline-variant">
+<img alt="User profile avatar" class="w-full h-full object-cover" data-alt="A close-up cinematic portrait of a professional looking directly into the camera. The subject is well-lit with soft natural light, set against an out-of-focus bright, modern office background. High-resolution, crisp details, conveying intelligence and serenity in a corporate but approachable setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCX5zuAsRCJx0c6rYOwUyDgXbHCDfz8L4K2RtfoWWIdbAx_8y_EeRkOs6c6sLj6m1_6P7ZkFRsXt0YyID_mYQEzJWvOwYINPju059tZXxrC6KFHaBPaenyBtMc4T2z0UcDu9bz-48EAxsDH_uAB3dNQxSVkPqL_Xmal1rh7JjOgbidrNtBuJXY8mUsChhUpkw3hSr79jSGG7ymOieNFyNo1ztD7Qa16iiKgacjEUE8fseTKUf7uybNDCB3YWd-oeDMub3AFCJ6j1Zk">
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-grow w-full px-margin_mobile md:px-margin_desktop max-w-content_max_width mx-auto py-8 flex flex-col gap-8">
+<!-- Hero Section -->
+<section class="relative h-[220px] rounded-[24px] overflow-hidden bg-gradient-to-r from-[#F5F8FF] to-primary-fixed border border-[#ECECEC] flex items-center px-8 md:px-12 shadow-[0_8px_30px_rgba(0,0,0,0.06)]">
+<div class="absolute inset-0 z-0">
+<div class="w-full h-full bg-cover bg-right" data-alt="A wide cinematic 3D render of a serene, ultra-modern home office bathed in soft morning light. A sleek desk sits by a large window overlooking a hazy skyline. High-end aesthetic with muted blues and soft whites, emphasizing focus, tranquility, and intellectual pursuit without visual clutter." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBpFYGRq5AOxZKywdrkyDW7FJ5nyZzjBKsMFna9-6j8LBRWE6Wn6AdIQHInBatWQthrRPVirIiwDITNDmHqrw0FdNqeQPmO3QA16VaGtxQ31dINM0cBc4r6TEPLVc2UuVM5IoRtBeiVDzqorKZfGZDW27ebn2pbwbPdcB7FgIR2EsXXB-MJ8vqiGCruODLvbPFEM_IfbPr9HlXA73FSEmbkqx3iouEwG-FBIpD1yV4YLj93Zup2Rz9xPc0C80pFXhakBEqPlteP0w0')"></div>
+<div class="absolute inset-0 bg-gradient-to-r from-surface/90 via-surface/70 to-transparent"></div>
+</div>
+<div class="relative z-10 flex flex-col gap-4 max-w-lg">
+<div>
+<h1 class="font-h1 text-h1 md:text-h1 text-on-surface">早安，李晓。</h1>
+<p class="font-body text-body text-on-surface-variant mt-1">连续学习 12 天。保持热情。</p>
+</div>
+<div class="flex gap-4 mt-2">
+<button class="h-[48px] px-6 bg-primary text-on-primary rounded-[14px] font-label text-label hover:bg-primary-fixed-dim hover:text-on-primary-fixed transition-colors shadow-sm">
+                        继续学习
+                    </button>
+<button class="h-[48px] px-6 bg-surface text-primary border border-primary rounded-[14px] font-label text-label hover:bg-primary-fixed transition-colors shadow-sm">
+                        查看计划
+                    </button>
+</div>
+</div>
+</section>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+<!-- Left Column: Current Task & Flow (Spans 8) -->
+<div class="md:col-span-8 flex flex-col gap-8">
+<!-- Today's Chapter Card -->
+<div class="bg-surface-container-lowest rounded-[24px] p-8 shadow-[0_8px_30px_rgba(0,0,0,0.06)] border border-[#ECECEC] flex flex-col gap-6">
+<div class="flex justify-between items-start">
+<div class="flex flex-col gap-2">
+<div class="flex items-center gap-2">
+<span class="bg-primary/10 text-primary px-3 py-1 rounded-full font-label text-label">B1</span>
+<span class="bg-surface-variant text-on-surface-variant px-3 py-1 rounded-full font-label text-label flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">schedule</span>45分钟</span>
+</div>
+<h2 class="font-h2 text-h2 text-on-surface mt-2">Business Interview, Chapter 05</h2>
+<p class="font-body text-body text-on-surface-variant">Emily的第一次面试。重点关注专业自我介绍和情境应对。</p>
+</div>
+<div class="w-16 h-16 rounded-full border-4 border-surface-variant flex items-center justify-center relative">
+<!-- Simple CSS pie chart for progress -->
+<div class="absolute inset-0 rounded-full border-4 border-primary" style="clip-path: polygon(50% 50%, 50% 0, 100% 0, 100% 100%, 0 100%, 0 72%, 50% 50%);"></div>
+<span class="font-label text-label text-on-surface font-bold relative z-10">72%</span>
+</div>
+</div>
+<!-- Learning Flow -->
+<div class="mt-4 pt-6 border-t border-outline-variant">
+<p class="font-label text-label text-on-surface-variant mb-4 uppercase tracking-wider">当前进度</p>
+<div class="flex items-center justify-between relative">
+<!-- Background Line -->
+<div class="absolute top-1/2 left-0 w-full h-[2px] bg-surface-variant -z-10 -translate-y-1/2"></div>
+<!-- Active Line -->
+<div class="absolute top-1/2 left-0 w-1/4 h-[2px] bg-primary -z-10 -translate-y-1/2"></div>
+<!-- Steps -->
+<div class="flex flex-col items-center gap-2 bg-surface-container-lowest px-2">
+<div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px]">check</span>
+</div>
+<span class="font-caption text-caption text-on-surface">阅读</span>
+</div>
+<div class="flex flex-col items-center gap-2 bg-surface-container-lowest px-2">
+<div class="w-8 h-8 rounded-full border-2 border-primary bg-surface-container-lowest text-primary flex items-center justify-center shadow-[0_0_10px_rgba(38,80,207,0.3)]">
+<div class="w-3 h-3 rounded-full bg-primary"></div>
+</div>
+<span class="font-caption text-caption text-primary font-medium">听力</span>
+</div>
+<div class="flex flex-col items-center gap-2 bg-surface-container-lowest px-2 opacity-50">
+<div class="w-8 h-8 rounded-full bg-surface-variant text-on-surface-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px]">mic</span>
+</div>
+<span class="font-caption text-caption text-on-surface-variant">口语</span>
+</div>
+<div class="flex flex-col items-center gap-2 bg-surface-container-lowest px-2 opacity-50">
+<div class="w-8 h-8 rounded-full bg-surface-variant text-on-surface-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px]">edit_document</span>
+</div>
+<span class="font-caption text-caption text-on-surface-variant">写作</span>
+</div>
+<div class="flex flex-col items-center gap-2 bg-surface-container-lowest px-2 opacity-50">
+<div class="w-8 h-8 rounded-full bg-surface-variant text-on-surface-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px]">flag</span>
+</div>
+<span class="font-caption text-caption text-on-surface-variant">完成</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Story Library Grid -->
+<div class="flex flex-col gap-4">
+<div class="flex justify-between items-end">
+<h3 class="font-section-title text-section-title text-on-surface">故事库</h3>
+<a class="font-caption text-caption text-primary hover:underline" href="#">查看全部</a>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+<!-- Story 1 -->
+<div class="bg-surface-container-lowest rounded-[20px] p-4 border border-[#ECECEC] hover:shadow-[0_8px_30px_rgba(0,0,0,0.06)] transition-all cursor-pointer group">
+<div class="aspect-[3/4] rounded-[12px] bg-surface-variant mb-3 overflow-hidden relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A sophisticated, high-end 3D render of a stylized book cover depicting 'Campus Life'. Soft lighting highlights minimalist architectural elements of a modern university building. The color palette features muted blues, whites, and subtle greens, maintaining a serene, intellectual aesthetic without looking cartoonish." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAS6-CBEnTUPUOpRahhJC48L6N53nDS1iniykvf1b7Y6o_M2uJDnQ6jDQZ_mjNYNjhDhnH9Zxg89i4FoNdnMf7NbMOfrTrd9YrjwxqI3jqmefh1hTByrasFgj7zYvdmo8q_1rZ8UrIeQY8rTgSuPHT1H8bvK4d_vJbxM-tNueQVXhu1KuQglltulnAlkl-lCyYHhxiXup1K5LN_JtUSAc0F3Uzw4wOE_hnR0VjuAkqGtHXqHes4s-hDsZQtJcZqVlH-8GFbHLDuLks">
+<div class="absolute bottom-2 left-2 right-2 h-1 bg-surface/50 rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[80%]"></div>
+</div>
+</div>
+<h4 class="font-caption text-caption font-medium text-on-surface truncate">Campus Life</h4>
+<p class="font-label text-label text-on-surface-variant">第 12 / 15 章</p>
+</div>
+<!-- Story 2 -->
+<div class="bg-surface-container-lowest rounded-[20px] p-4 border border-[#ECECEC] hover:shadow-[0_8px_30px_rgba(0,0,0,0.06)] transition-all cursor-pointer group">
+<div class="aspect-[3/4] rounded-[12px] bg-surface-variant mb-3 overflow-hidden relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A sophisticated, high-end 3D render of a stylized book cover depicting a 'Coffee Shop'. Soft, warm ambient lighting highlights a minimalist ceramic coffee cup on a clean wooden table. The color palette features muted earthy tones, whites, and subtle browns, maintaining a serene, intellectual aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAzYd6z9YBkkB4Npd3VLBY-hacmqAtr03ow6pZqdhtt_Ya9PwO5WprIjBtNLF55aV5RTpqCgsVjOMmIqouv1M-HFuc16SRbdC91P16-plpTR-OaGNQBgCv71ES9a0_goaqYFPKue9rhWBFkTuW3b9LjmZwBnakc7ZNfdWx__LwRb7qvVRdJvcJWiJ9d5Gl0RdvC5Jic8mKORgLrjxRNEs1R7wZLbj5U04YTRjl5nKLdq-QDoupRhkwaqsLhNNHd79WvjnlCT4KFCp4">
+<div class="absolute bottom-2 left-2 right-2 h-1 bg-surface/50 rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[30%]"></div>
+</div>
+</div>
+<h4 class="font-caption text-caption font-medium text-on-surface truncate">Coffee Shop</h4>
+<p class="font-label text-label text-on-surface-variant">第 2 / 8 章</p>
+</div>
+<!-- Story 3 -->
+<div class="bg-surface-container-lowest rounded-[20px] p-4 border border-[#ECECEC] hover:shadow-[0_8px_30px_rgba(0,0,0,0.06)] transition-all cursor-pointer group">
+<div class="aspect-[3/4] rounded-[12px] bg-surface-variant mb-3 overflow-hidden flex items-center justify-center bg-gradient-to-br from-surface-variant to-surface-container">
+<span class="material-symbols-outlined text-outline text-[48px]">add</span>
+</div>
+<h4 class="font-caption text-caption font-medium text-on-surface truncate text-center">探索新内容</h4>
+<p class="font-label text-label text-on-surface-variant text-center">浏览书库</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Stats & AI (Spans 4) -->
+<div class="md:col-span-4 flex flex-col gap-6">
+<!-- AI Learning Suggestion -->
+<div class="bg-secondary/5 rounded-[20px] p-6 border border-secondary/20 ai-glow relative overflow-hidden">
+<div class="absolute -right-4 -top-4 text-secondary/10">
+<span class="material-symbols-outlined text-[100px]" style="font-variation-settings: 'FILL' 1;">psychology</span>
+</div>
+<div class="relative z-10 flex flex-col gap-3">
+<div class="flex items-center gap-2 text-secondary">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<span class="font-label text-label font-bold uppercase tracking-wide">AI 建议</span>
+</div>
+<p class="font-body text-body text-on-surface">您的商务词汇听力理解能力有所提高。尝试接下来挑战高级播客模块，以巩固这些成果。</p>
+<button class="text-secondary font-label text-label font-medium self-start mt-2 hover:underline flex items-center gap-1">
+                            开始模块 <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Statistics Grid -->
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-surface-container-lowest rounded-[16px] p-4 border border-[#ECECEC] flex flex-col gap-1">
+<span class="material-symbols-outlined text-outline-variant text-[20px]">calendar_today</span>
+<span class="font-h3 text-h3 text-on-surface mt-2">18</span>
+<span class="font-caption text-caption text-on-surface-variant">活跃天数</span>
+</div>
+<div class="bg-surface-container-lowest rounded-[16px] p-4 border border-[#ECECEC] flex flex-col gap-1">
+<span class="material-symbols-outlined text-outline-variant text-[20px]">timer</span>
+<span class="font-h3 text-h3 text-on-surface mt-2">56</span>
+<span class="font-caption text-caption text-on-surface-variant">学习时长(小时)</span>
+</div>
+<div class="bg-surface-container-lowest rounded-[16px] p-4 border border-[#ECECEC] flex flex-col gap-1">
+<span class="material-symbols-outlined text-outline-variant text-[20px]">menu_book</span>
+<span class="font-h3 text-h3 text-on-surface mt-2">25</span>
+<span class="font-caption text-caption text-on-surface-variant">已学章节</span>
+</div>
+<div class="bg-surface-container-lowest rounded-[16px] p-4 border border-[#ECECEC] flex flex-col gap-1">
+<span class="material-symbols-outlined text-outline-variant text-[20px]">sort_by_alpha</span>
+<span class="font-h3 text-h3 text-on-surface mt-2">3850</span>
+<span class="font-caption text-caption text-on-surface-variant">掌握词汇</span>
+</div>
+</div>
+<!-- Learning Journey Map -->
+<div class="bg-surface-container-lowest rounded-[20px] p-6 border border-[#ECECEC] flex flex-col gap-4">
+<h3 class="font-section-title text-section-title text-on-surface">学习旅程</h3>
+<div class="flex justify-between items-center relative py-4">
+<div class="absolute top-1/2 left-4 right-4 h-[2px] bg-surface-variant -z-10 -translate-y-1/2"></div>
+<div class="absolute top-1/2 left-4 w-1/2 h-[2px] bg-primary -z-10 -translate-y-1/2"></div>
+<div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label">A1</div>
+<div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label">A2</div>
+<div class="w-10 h-10 rounded-full border-2 border-primary bg-surface-container-lowest text-primary flex items-center justify-center font-label text-label font-bold shadow-sm relative">
+                            B1
+                            <div class="absolute -bottom-6 whitespace-nowrap font-caption text-caption text-primary">进行中</div>
+</div>
+<div class="w-8 h-8 rounded-full bg-surface-variant text-on-surface-variant flex items-center justify-center font-label text-label">B2</div>
+<div class="w-8 h-8 rounded-full bg-surface-variant text-on-surface-variant flex items-center justify-center font-label text-label">C1</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer from JSON -->
+<footer class="w-full bg-surface-container-lowest border-t border-outline-variant mt-auto">
+<div class="max-w-content_max_width mx-auto px-margin_mobile md:px-margin_desktop py-8">
+<div class="flex flex-col md:flex-row justify-between items-center gap-6">
+<div class="font-h3 text-h3 font-bold text-primary">Lexical Spark</div>
+<div class="flex flex-wrap justify-center gap-x-8 gap-y-2">
+<a class="font-caption text-caption text-on-surface-variant hover:text-primary transition-colors" href="#">隐私政策</a>
+<a class="font-caption text-caption text-on-surface-variant hover:text-primary transition-colors" href="#">服务条款</a>
+<a class="font-caption text-caption text-on-surface-variant hover:text-primary transition-colors" href="#">帮助中心</a>
+<a class="font-caption text-caption text-on-surface-variant hover:text-primary transition-colors" href="#">联系我们</a>
+</div>
+<div class="font-caption text-caption text-outline">© 2024 Lexical Spark</div>
+</div>
+</div>
+</footer>
+
+
+</body></html>

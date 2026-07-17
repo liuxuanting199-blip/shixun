@@ -1,0 +1,389 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>设置 | Lexical Spark</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-bright": "#fcf8fb",
+                    "surface-container-low": "#f6f3f5",
+                    "on-error": "#ffffff",
+                    "on-primary-fixed-variant": "#0039b5",
+                    "background": "#F7F8FC",
+                    "outline-variant": "#c4c5d6",
+                    "on-tertiary-container": "#f7fff2",
+                    "on-error-container": "#93000a",
+                    "error-container": "#ffdad6",
+                    "inverse-surface": "#303032",
+                    "primary-fixed": "#dce1ff",
+                    "tertiary-fixed-dim": "#53e16f",
+                    "surface-container-highest": "#e4e2e4",
+                    "tertiary-container": "#008733",
+                    "primary-fixed-dim": "#b7c4ff",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container": "#f0edef",
+                    "on-surface-variant": "#434654",
+                    "error": "#ba1a1a",
+                    "secondary-fixed": "#e6deff",
+                    "secondary": "#5f3add",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-fixed": "#1c0062",
+                    "inverse-on-surface": "#f3f0f2",
+                    "secondary-fixed-dim": "#cabeff",
+                    "tertiary": "#006b27",
+                    "secondary-container": "#7857f8",
+                    "outline": "#747686",
+                    "on-surface": "#1b1b1d",
+                    "on-tertiary-fixed": "#002107",
+                    "on-secondary": "#ffffff",
+                    "on-secondary-container": "#fffbff",
+                    "surface-dim": "#dcd9dc",
+                    "surface": "#fcf8fb",
+                    "primary-container": "#456aea",
+                    "on-background": "#1b1b1d",
+                    "surface-tint": "#2953d2",
+                    "tertiary-fixed": "#72fe88",
+                    "surface-variant": "#e4e2e4",
+                    "on-tertiary-fixed-variant": "#00531c",
+                    "on-primary-fixed": "#001551",
+                    "surface-container-high": "#eae7ea",
+                    "on-primary": "#ffffff",
+                    "primary": "#2650cf",
+                    "on-secondary-fixed-variant": "#4918c8",
+                    "on-primary-container": "#fffbff",
+                    "inverse-primary": "#b7c4ff",
+                    "spark-blue": "#5B6CFF"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "card": "24px",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "nav_height": "72px",
+                    "base": "8px",
+                    "margin_mobile": "16px",
+                    "content_max_width": "1200px",
+                    "gutter": "24px",
+                    "page_max_width": "1440px",
+                    "margin_desktop": "40px",
+                    "section_gap": "32px"
+            },
+            "fontFamily": {
+                    "h1": ["Inter"],
+                    "caption": ["Inter"],
+                    "section-title": ["Inter"],
+                    "label": ["Inter"],
+                    "body": ["Inter"],
+                    "h2": ["Inter"],
+                    "h3": ["Inter"],
+                    "h1-mobile": ["Inter"]
+            },
+            "fontSize": {
+                    "h1": ["28px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "caption": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "section-title": ["20px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                    "label": ["12px", {"lineHeight": "1", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                    "body": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "h2": ["26px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "h3": ["22px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                    "h1-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #F7F8FC;
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .apple-toggle:checked + .toggle-bg {
+            background-color: #34C759;
+        }
+        .apple-toggle:checked + .toggle-bg .toggle-dot {
+            transform: translateX(20px);
+        }
+        .custom-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            background: #ffffff;
+            border: 1px solid #e2e2e2;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body class="text-on-surface">
+<!-- TopNavBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center h-nav_height px-margin_desktop max-w-page_max_width mx-auto bg-surface-bright border-b border-outline-variant">
+<div class="font-h2 text-h2 font-bold text-primary">Lexical Spark</div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="font-body text-body text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">首页</a>
+<a class="font-body text-body text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">故事中心</a>
+<a class="font-body text-body text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">成长中心</a>
+<a class="font-body text-body text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">笔记本</a>
+</nav>
+<div class="flex items-center gap-4">
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container rounded-full border-none focus:ring-2 focus:ring-primary text-body" placeholder="搜索..." type="text">
+</div>
+<button class="w-10 h-10 rounded-full bg-primary-container text-white flex items-center justify-center text-primary border-2 border-primary">
+<span class="material-symbols-outlined">person</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-[100px] pb-24 px-margin_mobile">
+<div class="max-w-[800px] mx-auto">
+<h1 class="font-h1 text-h1 mb-section_gap">设置</h1>
+<!-- 1. Profile Section -->
+<section class="mb-section_gap">
+<h2 class="font-label text-label uppercase text-on-surface-variant mb-3 px-2">个人资料</h2>
+<div class="bg-white rounded-card p-6 shadow-sm flex items-center gap-6">
+<div class="relative group">
+<div class="w-20 h-20 rounded-full overflow-hidden border-2 border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a friendly user." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAB4RYb9By4ulVg7e4ELhIR4caOO1m4ka5fWqoN414gEGzIhJ5tADyDIK1R31JjSWftgzO3xK-UFTtUCYGMSCzevMfXblVC4RlroFBxQH37_8sS_I-EfdJ9oHSVVwfV9jDF17Z_HoM7DQNseBRXsCvubukEpQZjMnhq4d0M8zz0CLiWxg0FzLOKrMVrxXM1vCC387N1iT1750PBGuRFF4go5PAUTI6cALCgrcb_hAsmLjMVCTQaL8a5ooW1HEOCfnm76e7TiSVqk04">
+</div>
+<button class="absolute inset-0 bg-black/40 text-white rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+</div>
+<div class="flex-1">
+<div class="mb-3">
+<label class="block font-label text-label text-on-surface-variant mb-1">昵称</label>
+<input class="w-full font-body text-body p-0 border-none focus:ring-0 bg-transparent font-medium" type="text" value="Julian Spark">
+</div>
+<div>
+<label class="block font-label text-label text-on-surface-variant mb-1">邮箱</label>
+<input class="w-full font-body text-body p-0 border-none focus:ring-0 bg-transparent text-on-surface-variant" type="email" value="julian.v@lexicalspark.com">
+</div>
+</div>
+</div>
+</section>
+<!-- 2. Learning Section -->
+<section class="mb-section_gap">
+<h2 class="font-label text-label uppercase text-on-surface-variant mb-3 px-2">学习设置</h2>
+<div class="bg-white rounded-card overflow-hidden shadow-sm divide-y divide-outline-variant/30">
+<!-- Pronunciation Assessment -->
+<div class="p-6">
+<label class="block font-body text-body font-semibold mb-4">口音评测</label>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<label class="relative flex items-center gap-3 p-4 border border-outline-variant rounded-xl cursor-pointer has-[:checked]:border-primary has-[:checked]:bg-primary/5 transition-all">
+<input checked="" class="hidden" name="pronunciation" type="radio">
+<span class="material-symbols-outlined text-primary">public</span>
+<span class="font-body text-body">美式英语</span>
+<span class="material-symbols-outlined absolute right-4 text-primary opacity-0 has-[:checked]:opacity-100">check_circle</span>
+</label>
+<label class="relative flex items-center gap-3 p-4 border border-outline-variant rounded-xl cursor-pointer has-[:checked]:border-primary has-[:checked]:bg-primary/5 transition-all">
+<input class="hidden" name="pronunciation" type="radio">
+<span class="material-symbols-outlined text-on-surface-variant">language</span>
+<span class="font-body text-body">英式英语</span>
+<span class="material-symbols-outlined absolute right-4 text-primary opacity-0">check_circle</span>
+</label>
+</div>
+</div>
+<!-- Speaking Speed -->
+<!-- Listening Speed -->
+<div class="p-6">
+<label class="block font-body text-body font-semibold mb-4">听力语速</label>
+<div class="flex bg-surface-container p-1 rounded-xl">
+<button class="flex-1 py-2 text-body font-medium rounded-lg text-on-surface-variant hover:bg-white transition-all">0.75x</button>
+<button class="flex-1 py-2 text-body font-medium rounded-lg bg-white shadow-sm text-primary transition-all">1.0x</button>
+<button class="flex-1 py-2 text-body font-medium rounded-lg text-on-surface-variant hover:bg-white transition-all">1.25x</button>
+<button class="flex-1 py-2 text-body font-medium rounded-lg text-on-surface-variant hover:bg-white transition-all">1.5x</button>
+</div>
+</div>
+<!-- Daily Reminder -->
+<div class="p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+<div>
+<p class="font-body text-body font-medium">每日提醒</p>
+<p class="text-caption text-on-surface-variant">坚持是掌握语言的关键。</p>
+</div>
+</div>
+<div class="flex items-center justify-between sm:justify-end gap-4">
+<div class="flex items-center gap-2">
+<span class="text-caption text-on-surface-variant">时间</span>
+<input class="border-none bg-surface-container text-body rounded-lg px-3 py-1 focus:ring-1 focus:ring-primary" type="time" value="20:00">
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only apple-toggle" type="checkbox">
+<div class="toggle-bg w-11 h-6 bg-surface-container-highest rounded-full transition-colors duration-200">
+<div class="toggle-dot w-5 h-5 bg-white rounded-full shadow-sm mt-0.5 ml-0.5 transition-transform duration-200"></div>
+</div>
+</label>
+</div>
+</div>
+</div>
+</section>
+<!-- 3. AI & Theme Section -->
+<section class="mb-section_gap">
+<h2 class="font-label text-label uppercase text-on-surface-variant mb-3 px-2">通知偏好</h2>
+<div class="bg-white rounded-card overflow-hidden shadow-sm divide-y divide-outline-variant/30">
+<div class="p-6 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant">mail</span>
+<span class="font-body text-body font-medium">邮件通知</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only apple-toggle" type="checkbox">
+<div class="toggle-bg w-11 h-6 bg-surface-container-highest rounded-full transition-colors duration-200">
+<div class="toggle-dot w-5 h-5 bg-white rounded-full shadow-sm mt-0.5 ml-0.5 transition-transform duration-200"></div>
+</div>
+</label>
+</div>
+<div class="p-6 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant">notifications_active</span>
+<span class="font-body text-body font-medium">浏览器推送</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only apple-toggle" type="checkbox">
+<div class="toggle-bg w-11 h-6 bg-surface-container-highest rounded-full transition-colors duration-200">
+<div class="toggle-dot w-5 h-5 bg-white rounded-full shadow-sm mt-0.5 ml-0.5 transition-transform duration-200"></div>
+</div>
+</label>
+</div>
+</div>
+</section><section class="mb-section_gap">
+<h2 class="font-label text-label uppercase text-on-surface-variant mb-3 px-2">智能与外观</h2>
+<div class="bg-white rounded-card overflow-hidden shadow-sm divide-y divide-outline-variant/30">
+<!-- AI Model -->
+<div class="p-6 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary">temp_preferences_custom</span>
+<span class="font-body text-body font-medium">默认 AI 模型</span>
+</div>
+<select class="bg-surface-container border-none rounded-lg text-body py-2 pl-3 pr-10 focus:ring-1 focus:ring-primary appearance-none cursor-pointer">
+<option>DeepSeek v3</option>
+<option selected="">OpenAI GPT-4o</option>
+<option>SiliconFlow</option>
+</select>
+</div>
+<!-- Language Switch -->
+<div class="p-6 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant">translate</span>
+<span class="font-body text-body font-medium">界面语言</span>
+</div>
+<div class="flex bg-surface-container p-1 rounded-lg">
+<button class="px-4 py-1.5 text-caption font-medium rounded-md text-on-surface-variant">英文</button>
+<button class="px-4 py-1.5 text-caption font-semibold rounded-md bg-white shadow-sm text-primary">中文</button>
+</div>
+</div>
+<!-- Theme Toggle -->
+<div class="p-6 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant">contrast</span>
+<span class="font-body text-body font-medium">显示模式</span>
+</div>
+<div class="flex gap-2">
+<button class="flex items-center gap-2 px-3 py-1.5 rounded-full border-2 border-primary bg-primary/5 text-primary text-caption font-semibold">
+<span class="material-symbols-outlined text-[18px]">light_mode</span> 浅色
+                            </button>
+<button class="flex items-center gap-2 px-3 py-1.5 rounded-full border border-outline-variant text-on-surface-variant text-caption font-medium hover:bg-surface-container">
+<span class="material-symbols-outlined text-[18px]">dark_mode</span> 深色
+                            </button>
+</div>
+</div>
+</div>
+</section><section class="mb-section_gap">
+<h2 class="font-label text-label uppercase text-on-surface-variant mb-3 px-2">隐私管理</h2>
+<div class="bg-white rounded-card overflow-hidden shadow-sm divide-y divide-outline-variant/30">
+<div class="p-6 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant">visibility</span>
+<span class="font-body text-body font-medium">公开个人主页</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only apple-toggle" type="checkbox">
+<div class="toggle-bg w-11 h-6 bg-surface-container-highest rounded-full transition-colors duration-200">
+<div class="toggle-dot w-5 h-5 bg-white rounded-full shadow-sm mt-0.5 ml-0.5 transition-transform duration-200"></div>
+</div>
+</label>
+</div>
+<div class="p-6 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant">person_off</span>
+<span class="font-body text-body font-medium">匿名参与排名</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only apple-toggle" type="checkbox">
+<div class="toggle-bg w-11 h-6 bg-surface-container-highest rounded-full transition-colors duration-200">
+<div class="toggle-dot w-5 h-5 bg-white rounded-full shadow-sm mt-0.5 ml-0.5 transition-transform duration-200"></div>
+</div>
+</label>
+</div>
+</div>
+</section>
+<!-- 4. Account Section -->
+<section class="mb-section_gap">
+<h2 class="font-label text-label uppercase text-on-surface-variant mb-3 px-2">账号安全</h2>
+<div class="bg-white rounded-card overflow-hidden shadow-sm divide-y divide-outline-variant/30">
+<button class="w-full p-6 flex items-center justify-between hover:bg-surface-container/30 transition-colors">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant">lock_reset</span>
+<span class="font-body text-body font-medium">修改密码</span>
+</div>
+<span class="material-symbols-outlined text-outline">chevron_right</span>
+</button>
+<button class="w-full p-6 flex items-center justify-between hover:bg-error/5 group transition-colors">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-error">logout</span>
+<span class="font-body text-body font-medium text-error">退出登录</span>
+</div>
+<span class="material-symbols-outlined text-error opacity-0 group-hover:opacity-100 transition-opacity">chevron_right</span>
+</button>
+</div>
+</section>
+<!-- Save Button Area -->
+<div class="mt-12 flex flex-col items-center gap-4">
+<button class="w-full py-4 bg-spark-blue text-white rounded-xl font-body font-semibold text-body shadow-lg shadow-spark-blue/20 hover:opacity-90 active:scale-[0.98] transition-all">
+                    保存修改
+                </button>
+<p class="text-caption text-on-surface-variant">所有更改将自动同步至您的所有设备。</p>
+</div>
+</div>
+</main>
+<script>
+        // Micro-interactions for Slider
+        const slider = document.getElementById('speed-slider');
+        const progress = document.getElementById('speed-progress');
+        const label = document.getElementById('speed-label');
+        const speeds = ['较慢', '标准', '较快'];
+
+        slider.addEventListener('input', (e) => {
+            const val = e.target.value;
+            const percentage = (val / 2) * 100;
+            progress.style.width = percentage + '%';
+            label.innerText = speeds[val];
+        });
+
+        // Hover effect for TopNavBar items
+        const navLinks = document.querySelectorAll('nav a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                navLinks.forEach(l => l.classList.remove('text-primary', 'border-b-2', 'border-primary', 'pb-1', 'font-bold'));
+                link.classList.add('text-primary', 'border-b-2', 'border-primary', 'pb-1', 'font-bold');
+            });
+        });
+
+        // Initialize active state for profile/settings
+        document.querySelector('button.w-10.h-10').classList.add('ring-2', 'ring-primary', 'ring-offset-2');
+    </script>
+</body></html>

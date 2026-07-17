@@ -1,0 +1,449 @@
+<!DOCTYPE html><html class="light" lang="zh-CN" style=""><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet"><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">try{
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-low": "#f6f3f5",
+                    "surface": "#fcf8fb",
+                    "background": "#fcf8fb",
+                    "outline": "#747686",
+                    "on-primary-container": "#fffbff",
+                    "on-tertiary": "#ffffff",
+                    "on-tertiary-fixed": "#002107",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-bright": "#fcf8fb",
+                    "error-container": "#ffdad6",
+                    "tertiary-fixed-dim": "#53e16f",
+                    "on-primary-fixed-variant": "#0039b5",
+                    "on-secondary-container": "#fffbff",
+                    "surface-container-high": "#eae7ea",
+                    "on-tertiary-container": "#f7fff2",
+                    "on-error": "#ffffff",
+                    "inverse-surface": "#303032",
+                    "primary-fixed-dim": "#b7c4ff",
+                    "on-surface": "#1b1b1d",
+                    "secondary-container": "#7857f8",
+                    "outline-variant": "#c4c5d6",
+                    "inverse-primary": "#b7c4ff",
+                    "tertiary-container": "#008733",
+                    "primary-container": "#456aea",
+                    "on-error-container": "#93000a",
+                    "tertiary": "#006b27",
+                    "on-secondary": "#ffffff",
+                    "inverse-on-surface": "#f3f0f2",
+                    "surface-container-highest": "#e4e2e4",
+                    "on-secondary-fixed-variant": "#4918c8",
+                    "on-secondary-fixed": "#1c0062",
+                    "surface-variant": "#e4e2e4",
+                    "primary": "#2650cf",
+                    "secondary-fixed-dim": "#cabeff",
+                    "error": "#ba1a1a",
+                    "surface-dim": "#dcd9dc",
+                    "primary-fixed": "#dce1ff",
+                    "on-tertiary-fixed-variant": "#00531c",
+                    "on-primary": "#ffffff",
+                    "surface-tint": "#2953d2",
+                    "secondary-fixed": "#e6deff",
+                    "tertiary-fixed": "#72fe88",
+                    "surface-container": "#f0edef",
+                    "on-primary-fixed": "#001551",
+                    "on-surface-variant": "#434654",
+                    "on-background": "#1b1b1d",
+                    "secondary": "#5f3add"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "24px",
+                    "nav_height": "72px",
+                    "margin_mobile": "16px",
+                    "page_max_width": "1440px",
+                    "margin_desktop": "40px",
+                    "content_max_width": "1200px",
+                    "base": "8px"
+            },
+            "fontFamily": {
+                    "label": ["Inter"],
+                    "h1": ["Inter"],
+                    "body": ["Inter"],
+                    "section-title": ["Inter"],
+                    "h2": ["Inter"],
+                    "caption": ["Inter"],
+                    "h3": ["Inter"],
+                    "h1-mobile": ["Inter"]
+            },
+            "fontSize": {
+                    "label": ["12px", {"lineHeight": "1", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                    "h1": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "section-title": ["20px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                    "h2": ["26px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "caption": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "h3": ["22px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                    "h1-mobile": ["28px", {"lineHeight": "1.2", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    }catch(_e){}</script></head><body class="text-on-surface"><header class="fixed top-0 w-full h-[72px] bg-surface dark:bg-surface-container-high shadow-[0_8px_30px_rgba(0,0,0,0.06)] z-50"><div class="flex items-center justify-between px-margin_desktop max-w-page_max_width mx-auto h-full"><div class="flex items-center gap-8"><span class="font-h2 text-h2 font-bold text-primary dark:text-primary-fixed">Lexical Spark Studio</span><nav class="hidden md:flex items-center gap-2"><a class="text-on-surface-variant hover:text-primary px-4 py-2 font-medium transition-colors hover:bg-primary-container/10 transition-all duration-200" href="#">控制面板</a><a class="text-on-surface-variant hover:text-primary px-4 py-2 font-medium transition-colors hover:bg-primary-container/10 transition-all duration-200" href="#">内容库</a><a class="text-on-surface-variant hover:text-primary px-4 py-2 font-medium transition-colors hover:bg-primary-container/10 transition-all duration-200" href="#">编辑器</a><a class="bg-primary text-on-primary rounded-xl px-4 py-2 font-medium" href="#">用户管理</a></nav></div><div class="flex items-center gap-4"><button class="material-symbols-outlined text-on-surface-variant p-2 hover:bg-surface-container rounded-full transition-colors" data-icon="notifications">notifications</button><div class="w-10 h-10 rounded-full bg-surface-container overflow-hidden border border-outline-variant"><img alt="Admin Avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCD6M7mCyyUXRagS5i7RdQxBDzPqMzqjFHFUJJYz2IbrMRJ_hLqsA7_yOyJQaFAyi-L8s2inS9PVxnL3Q7ST-jis7wO8do3lazjSbkwayO6SVtDyF-YG43G-c6of8cAyWX7M9aE9bOv4x5g9HQ5S3m6giUMzI4C9lNSwlzG85X6Q7tH_bssaxjIElae1X7iVBd15X--1MSy_IpTrpGcynZ_PoMr2pN82LpWnb43ziod3UfZfZSl2NslJhsi0owQn0f4H9HJSWoTh34"></div></div></div></header>
+<!-- TopNavBar (Shared Component) -->
+<main class="max-w-page_max_width mx-auto px-margin_desktop pt-[104px] pb-10">
+<!-- Header Actions -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+<div class="space-y-1">
+<h1 class="text-[30px] font-bold tracking-tight text-on-surface">用户管理</h1>
+<p class="text-on-surface-variant font-body">管理学习者进度、访问等级和参与度指标。</p>
+</div>
+<div class="flex flex-wrap items-center gap-3">
+<!-- Search -->
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[20px]">search</span>
+<input class="h-12 pl-10 pr-4 bg-white border border-outline-variant rounded-[14px] text-body focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all w-72" placeholder="通过姓名或邮箱搜索" type="text">
+</div>
+<!-- CEFR Filter -->
+<select class="h-12 px-4 bg-white border border-outline-variant rounded-[14px] text-body focus:border-primary focus:ring-4 focus:ring-primary/10 appearance-none min-w-[120px]">
+<option>所有等级</option>
+<option>A1 - Beginner</option>
+<option>A2 - Elementary</option>
+<option>B1 - Intermediate</option>
+<option>B2 - Upper Int</option>
+<option>C1 - Advanced</option>
+</select>
+<!-- Status Filter -->
+<select class="h-12 px-4 bg-white border border-outline-variant rounded-[14px] text-body focus:border-primary focus:ring-4 focus:ring-primary/10 appearance-none min-w-[140px]">
+<option>状态：全部</option>
+<option>活跃</option>
+<option>不活跃</option>
+<option>受限</option>
+</select>
+<button class="h-12 px-6 bg-primary text-white rounded-[14px] font-medium flex items-center gap-2 hover:shadow-lg transition-all active:scale-[0.98]">
+<span class="material-symbols-outlined text-[20px]">person_add</span>
+                    邀请用户
+                </button>
+</div>
+</div>
+<!-- Table Container -->
+<div class="bg-white rounded-[24px] shadow-[0_8px_30px_rgba(0,0,0,0.04)] overflow-hidden border border-outline-variant/30">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant/50 bg-surface-container-lowest">
+<th class="px-6 py-4 font-semibold text-caption uppercase tracking-wider text-on-surface-variant">用户</th>
+<th class="px-6 py-4 font-semibold text-caption uppercase tracking-wider text-on-surface-variant">学习等级</th>
+<th class="px-6 py-4 font-semibold text-caption uppercase tracking-wider text-on-surface-variant">已完成故事</th>
+<th class="px-6 py-4 font-semibold text-caption uppercase tracking-wider text-on-surface-variant">章节数</th>
+<th class="px-6 py-4 font-semibold text-caption uppercase tracking-wider text-on-surface-variant">学习时长</th>
+<th class="px-6 py-4 font-semibold text-caption uppercase tracking-wider text-on-surface-variant">连续学习</th>
+<th class="px-6 py-4 font-semibold text-caption uppercase tracking-wider text-on-surface-variant">最近登录</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/30">
+<!-- Row 1 -->
+<tr class="table-row-hover transition-colors group h-[72px]" onclick="openDrawer('Elena Rossi')">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-primary-container/20">
+<img class="w-full h-full object-cover" data-alt="Elena Rossi" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZHD2jueVTMToI02_OxFxDMsVSSEkuNS6KhumjO4yVH_t3HUrSA8sZ7T2eDrNfE9SdXHitRXBSXykH-WE4loCJUPaxHXGQqjw31a88eVj4xtrIgi4YbV67iALRDJSgxtbr216WFIuROuB0GOG8kdlvdjM3ugPlmpnN3s2PLBiiMo0cful-xq5hAL6fTcgMy3o1lgKd7XModbHEqXSjnyMlZ5byH13jc5sVRWWBwVSg3aOnpUN1j7dEjWtWrHMsfoPsx1dcj_HbEMY">
+</div>
+<div class="flex flex-col">
+<span class="font-semibold text-on-surface">Elena Rossi</span>
+<span class="text-caption text-on-surface-variant">elena.r@spark.edu</span>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 bg-tertiary-container/10 text-tertiary text-label rounded-full">B2 Upper Int</span>
+</td>
+<td class="px-6 py-4 font-medium">42</td>
+<td class="px-6 py-4 font-medium text-on-surface-variant">158</td>
+<td class="px-6 py-4 font-medium">84h 12m</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-1.5 text-secondary">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+<span class="font-bold">14 天</span>
+</div>
+</td>
+<td class="px-6 py-4 text-caption text-on-surface-variant">2 分钟前</td>
+</tr>
+<!-- Row 2 -->
+<tr class="table-row-hover transition-colors group h-[72px]" onclick="openDrawer('Marcus Chen')">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-primary-container/20">
+<img class="w-full h-full object-cover" data-alt="Marcus Chen" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCOpBIP2vdGsFpXnxntawOw6Stko5LRIcVSSn_z5nGDjKRwlubl_fSHAamnWCe4pnmSbIlsEP0SsE__hvwUJlzPS-eMj6FJLAF7Dx7jtOgjfZpRr2hm11WHxXC6kSI3IjFqFusv6emLU7K7BDWClS43Xdrv7iuMlXmAW97DdgdKG6X8nGG9kBmSgFaRyEwrKYPu1q1pL8m0be7yCoYbwnnatJqj0DaZOCldM7g62G4vBsd1bt1U3fzC-DHW4axiqHwpblpj2hhRHqU">
+</div>
+<div class="flex flex-col">
+<span class="font-semibold text-on-surface">Marcus Chen</span>
+<span class="text-caption text-on-surface-variant">m.chen@lexical.io</span>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 bg-primary-container/10 text-primary text-label rounded-full">C1 Advanced</span>
+</td>
+<td class="px-6 py-4 font-medium">128</td>
+<td class="px-6 py-4 font-medium text-on-surface-variant">450</td>
+<td class="px-6 py-4 font-medium">210h 45m</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-1.5 text-secondary">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+<span class="font-bold">156 天</span>
+</div>
+</td>
+<td class="px-6 py-4 text-caption text-on-surface-variant">1 小时前</td>
+</tr>
+<!-- Row 3 -->
+<tr class="table-row-hover transition-colors group h-[72px]" onclick="openDrawer('Sarah Jenkins')">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-primary-container/20">
+<img class="w-full h-full object-cover" data-alt="Sarah Jenkins" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZ_Kp5NfrXdlXHQwSPmwNlM4Y3P9wWYtDeBb-SmtjBn0fTJmo_ZLmDB_BPqYJNgVrq4GgUh2FUPV5_C22U4m7a6sfFA25XR7VIO5qABvI6u2IkQA984lenAE09x2UQoeMj_NbquTpreBEUX2KEZljAtKjkkUKRHeDziddreJQe7zjuEEsps48PzE2Czlan54vZG0Q2S5Il8-hT6yjAMUpCUdXQmvlaAQDdMpzCfvb4-6ZX4-0DMWTia7JGL_cxW3NXC94gpDtDTLs">
+</div>
+<div class="flex flex-col">
+<span class="font-semibold text-on-surface">Sarah Jenkins</span>
+<span class="text-caption text-on-surface-variant">sarah.j@gmail.com</span>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 bg-tertiary-container/10 text-tertiary text-label rounded-full">A2 Elementary</span>
+</td>
+<td class="px-6 py-4 font-medium">12</td>
+<td class="px-6 py-4 font-medium text-on-surface-variant">34</td>
+<td class="px-6 py-4 font-medium">18h 30m</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-1.5 text-on-surface-variant/40">
+<span class="material-symbols-outlined text-[18px]">local_fire_department</span>
+<span class="font-medium">0 天</span>
+</div>
+</td>
+<td class="px-6 py-4 text-caption text-on-surface-variant">3 天前</td>
+</tr>
+<!-- Row 4 -->
+<tr class="table-row-hover transition-colors group h-[72px]" onclick="openDrawer('Liam O\'Connor')">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-primary-container/20">
+<img class="w-full h-full object-cover" data-alt="Liam O'Connor" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_ji9Y0-qVVJ-Ig-mnTGqubJNJZ7CCF56Tk7flEL278pFSfBuRKllts_MXy9FF_TG3tdYZmQgVzcre0_0cWsEocfTEPsFz4WY0MqZ5U8ALZTHEc-Tvwe7ROFC2wqyVHfTVj8l-XiWG2SaPjBAZhMlqbiciBv9TzjciVNhmBQxQL0up6s7qy9ppuxYQZFL7u-W0wpiHzgkfZWyXM7UZ10aDhD75C9r-Gk99Ql4CdXITB7f7eMqtaii2qj_Nbsr9rn6uTUVSDjEFnhA">
+</div>
+<div class="flex flex-col">
+<span class="font-semibold text-on-surface">Liam O'Connor</span>
+<span class="text-caption text-on-surface-variant">liam.oc@outlook.ie</span>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 bg-primary-container/10 text-primary text-label rounded-full">B1 Intermediate</span>
+</td>
+<td class="px-6 py-4 font-medium">56</td>
+<td class="px-6 py-4 font-medium text-on-surface-variant">210</td>
+<td class="px-6 py-4 font-medium">92h 15m</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-1.5 text-secondary">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+<span class="font-bold">28 天</span>
+</div>
+</td>
+<td class="px-6 py-4 text-caption text-on-surface-variant">10 分钟前</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="px-6 py-4 bg-surface-container-lowest flex items-center justify-between border-t border-outline-variant/50">
+<span class="text-caption text-on-surface-variant">显示 1,284 名用户中的第 1-10 名</span>
+<div class="flex items-center gap-2">
+<button class="w-8 h-8 rounded-lg flex items-center justify-center hover:bg-surface-container transition-colors disabled:opacity-30" disabled="">
+<span class="material-symbols-outlined text-[20px]">chevron_left</span>
+</button>
+<button class="w-8 h-8 rounded-lg bg-primary text-white text-caption font-semibold">1</button>
+<button class="w-8 h-8 rounded-lg text-caption font-medium hover:bg-surface-container">2</button>
+<button class="w-8 h-8 rounded-lg text-caption font-medium hover:bg-surface-container">3</button>
+<span class="text-caption px-1">...</span>
+<button class="w-8 h-8 rounded-lg text-caption font-medium hover:bg-surface-container">128</button>
+<button class="w-8 h-8 rounded-lg flex items-center justify-center hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer (Shared Component) -->
+
+<!-- Right Drawer (User Profile) -->
+<div class="fixed inset-0 z-[100] hidden" id="userDrawer">
+<div class="drawer-mask absolute inset-0 bg-black/20 backdrop-blur-sm opacity-0 transition-opacity duration-300" onclick="closeDrawer()"></div>
+<div class="drawer-content absolute top-0 right-0 h-full w-full max-w-[500px] bg-white shadow-2xl translate-x-full flex flex-col overflow-hidden">
+<!-- Drawer Header -->
+<div class="px-8 pt-10 pb-6 flex items-start justify-between">
+<div class="flex items-center gap-4">
+<div class="w-16 h-16 rounded-2xl overflow-hidden bg-primary-container/20 border border-outline-variant/30">
+<img class="w-full h-full object-cover" data-alt="Profile" id="drawerAvatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCn6NVZjMuQnRYgENPDQWsqrmWrXvfHwBj6xbMP4EFfK2h_yj1ZVBEIqMXo-MG7NpriM4mw288qnib30sFQCP10U3oiM4X7AkQbOSO6otlFZ4zNSfB1Jv-YMUdYBxsQ2MV9D3lsstiQyB8202xVEoNCJWsQhyVK5W8hgyv6-typeSk6qUGLWykteGamQUh4dJMf3abHoOTQtCPXox59EEPkJQ34fKX45iqvt00FqbHmiXxJFYuU7d9x5JDtR86iH0buDyPGU5hE3MA">
+</div>
+<div>
+<h2 class="text-h2 font-bold text-on-surface" id="drawerName">Elena Rossi</h2>
+<span class="px-2 py-0.5 bg-tertiary-container/10 text-tertiary text-[10px] font-bold uppercase rounded-md tracking-wider">高级计划</span>
+</div>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container transition-colors" onclick="closeDrawer()">
+<span class="material-symbols-outlined text-on-surface-variant">close</span>
+</button>
+</div>
+<div class="flex-1 overflow-y-auto px-8 scroll-hide pb-10">
+<!-- Quick Stats -->
+<div class="grid grid-cols-3 gap-4 mb-8">
+<div class="p-4 bg-surface-container-lowest border border-outline-variant/30 rounded-[20px]">
+<span class="text-caption text-on-surface-variant block mb-1">CEFR</span>
+<span class="text-h3 font-bold text-primary">B2</span>
+</div>
+<div class="p-4 bg-surface-container-lowest border border-outline-variant/30 rounded-[20px]">
+<span class="text-caption text-on-surface-variant block mb-1">连续学习</span>
+<span class="text-h3 font-bold text-secondary">14d</span>
+</div>
+<div class="p-4 bg-surface-container-lowest border border-outline-variant/30 rounded-[20px]">
+<span class="text-caption text-on-surface-variant block mb-1">排名</span>
+<span class="text-h3 font-bold text-on-surface">#24</span>
+</div>
+</div>
+<!-- Learning Radar Chart (Visual representation-->
+<div class="mb-8">
+<h3 class="text-section-title mb-4">学习能力</h3>
+<div class="relative w-full aspect-square max-w-[280px] mx-auto flex items-center justify-center bg-surface-container-low rounded-full">
+<div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+<svg class="w-4/5 h-4/5 opacity-20" viewBox="0 0 100 100">
+<polygon fill="none" points="50,5 95,38 78,92 22,92 5,38" stroke="currentColor" stroke-width="0.5"></polygon>
+<line stroke="currentColor" stroke-width="0.5" x1="50" x2="50" y1="50" y2="5"></line>
+<line stroke="currentColor" stroke-width="0.5" x1="50" x2="95" y1="50" y2="38"></line>
+<line stroke="currentColor" stroke-width="0.5" x1="50" x2="78" y1="50" y2="92"></line>
+<line stroke="currentColor" stroke-width="0.5" x1="50" x2="22" y1="50" y2="92"></line>
+<line stroke="currentColor" stroke-width="0.5" x1="50" x2="5" y1="50" y2="38"></line>
+</svg>
+</div>
+<div class="relative z-10 w-full h-full flex items-center justify-center p-8">
+<svg class="w-full h-full drop-shadow-md" viewBox="0 0 100 100">
+<polygon fill="rgba(38, 80, 207, 0.4)" points="50,10 88,40 70,85 30,70 15,35" stroke="#2650cf" stroke-width="2"></polygon>
+</svg>
+</div>
+<!-- Radar Labels -->
+<span class="absolute top-2 text-label font-bold text-on-surface-variant">词汇</span>
+<span class="absolute top-[35%] right-2 text-label font-bold text-on-surface-variant">语法</span>
+<span class="absolute bottom-4 right-8 text-label font-bold text-on-surface-variant">听力</span>
+<span class="absolute bottom-4 left-8 text-label font-bold text-on-surface-variant">口语</span>
+<span class="absolute top-[35%] left-2 text-label font-bold text-on-surface-variant">阅读</span>
+</div>
+</div>
+<!-- Growth Trend -->
+<div class="mb-8">
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-section-title">增长趋势</h3>
+<span class="text-label text-tertiary font-bold">本月 +12.4%</span>
+</div>
+<div class="h-24 flex items-end gap-1 px-2">
+<div class="flex-1 bg-primary/10 rounded-t-md h-[40%]"></div>
+<div class="flex-1 bg-primary/10 rounded-t-md h-[55%]"></div>
+<div class="flex-1 bg-primary/20 rounded-t-md h-[45%]"></div>
+<div class="flex-1 bg-primary/30 rounded-t-md h-[65%]"></div>
+<div class="flex-1 bg-primary/40 rounded-t-md h-[60%]"></div>
+<div class="flex-1 bg-primary/50 rounded-t-md h-[85%]"></div>
+<div class="flex-1 bg-primary rounded-t-md h-[100%]"></div>
+</div>
+</div>
+<!-- Recent Learning & AI History -->
+<div class="space-y-6">
+<div>
+<h3 class="text-section-title mb-3">已完成故事</h3>
+<div class="space-y-3">
+<div class="flex items-center justify-between p-3 bg-surface-container rounded-xl border border-outline-variant/20">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">auto_stories</span>
+<div>
+<div class="text-body font-semibold leading-tight">量子回响</div>
+<div class="text-caption text-on-surface-variant">已完成 5 章节中的 4 章</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-tertiary">check_circle</span>
+</div>
+<div class="flex items-center justify-between p-3 bg-surface-container rounded-xl border border-outline-variant/20">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">auto_stories</span>
+<div>
+<div class="text-body font-semibold leading-tight">威尼斯之影</div>
+<div class="text-caption text-on-surface-variant">昨日完成</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-tertiary">check_circle</span>
+</div>
+</div>
+</div>
+<div>
+<h3 class="text-section-title mb-3">最近 AI 互动</h3>
+<div class="p-4 bg-secondary-container/5 rounded-[20px] border border-secondary-container/20 border-dashed">
+<div class="flex gap-3 mb-2">
+<span class="material-symbols-outlined text-secondary text-[20px]" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<p class="text-caption italic text-on-surface-variant">"你能解释一下这句话中虚拟语气的用法吗？"</p>
+</div>
+<p class="text-caption text-on-surface leading-relaxed">Spark AI 提供了关于意大利语虚拟语气情感触发因素的详细 3 部分分析。</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Actions -->
+<div class="p-8 bg-surface-container-lowest border-t border-outline-variant/30 grid grid-cols-3 gap-3">
+<button class="h-12 rounded-[14px] border border-outline-variant font-medium text-on-surface flex items-center justify-center gap-2 hover:bg-surface-container transition-all active:scale-95">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+                    通知
+                </button>
+<button class="h-12 rounded-[14px] border border-error text-error font-medium flex items-center justify-center gap-2 hover:bg-error-container transition-all active:scale-95">
+<span class="material-symbols-outlined text-[20px]">block</span>
+                    禁用
+                </button>
+<button class="h-12 rounded-[14px] bg-primary text-white font-medium flex items-center justify-center gap-2 shadow-md hover:shadow-lg transition-all active:scale-95">
+<span class="material-symbols-outlined text-[20px]">settings_backup_restore</span>
+                    还原
+                </button>
+</div>
+</div>
+</div>
+<script>
+        function openDrawer(userName) {
+            const drawer = document.getElementById('userDrawer');
+            const mask = drawer.querySelector('.drawer-mask');
+            const content = drawer.querySelector('.drawer-content');
+            const nameEl = document.getElementById('drawerName');
+            
+            nameEl.textContent = userName;
+            drawer.classList.remove('hidden');
+            
+            // Trigger animation after showing
+            setTimeout(() => {
+                mask.classList.replace('opacity-0', 'opacity-100');
+                content.classList.replace('translate-x-full', 'translate-x-0');
+            }, 10);
+        }
+
+        function closeDrawer() {
+            const drawer = document.getElementById('userDrawer');
+            const mask = drawer.querySelector('.drawer-mask');
+            const content = drawer.querySelector('.drawer-content');
+            
+            mask.classList.replace('opacity-100', 'opacity-0');
+            content.classList.replace('translate-x-0', 'translate-x-full');
+            
+            setTimeout(() => {
+                drawer.classList.add('hidden');
+            }, 300);
+        }
+
+        // Close on ESC
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeDrawer();
+        });
+    </script>
+
+
+</body></html>
