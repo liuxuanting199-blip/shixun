@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>词汇 · 语镜 Spark Studio</title>
+    <link rel="icon" type="image/x-icon" th:href="@{/favicon.ico}">
+    <link rel="stylesheet" th:href="@{/admin/css/admin.css}">
+</head>
+<body>
+<div class="app">
+    <div th:replace="~{admin/fragments :: sidebar('vocabulary')}"></div>
+    <div class="main">
+        <div th:replace="~{admin/fragments :: topbar('词汇')}"></div>
+        <main class="content">
+            <div th:replace="~{admin/fragments :: alerts}"></div>
+
+
+<div class="page-head">
+    <h2>词汇</h2>
+    <p class="sub">管理学习平台的词库, 按故事 / 等级归类。</p>
+    <div class="actions">
+        <a class="btn primary" th:href="@{/admin/vocabulary/new}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            新建词汇
+        </a>
+    </div>
+</div>
+
+<div class="card" style="padding:18px;">
+    <form method="get" th:action="@{/admin/vocabulary}" style="display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
+        <input class="input sm" name="keyword" th:value="${keyword}" placeholder="搜索单词..." style="max-width:240px;" />
+        <select class="select" name="storyId" style="max-width:240px;" onchange="this.form.submit()">
+            <option value="">所有故事</option>
+            <option th:each="s : ${allStories}" th:value="${s.id}" th:text="${s.title + (s.titleCn != null ? ' / ' + s.titleCn : '')}" th:selected="${selectedStoryId == s.id.toString()}"></option>
+        </select>
+        <button class="btn sm" type="submit">筛选</button>
+        <span class="meta" style="margin-left:auto;" th:text="'共 ' + ${vocabList.size()} + ' 条'">0 条</span>
+    </form>
+</div>
+
+<div class="card" style="margin-top:16px; padding:0;">
+    <table class="table" th:if="${!vocabList.isEmpty()}">
+        <thead>
+            <tr>
+                <th>单词</th>
+                <th>音标</th>
+                <th>CEFR</th>
+                <th>词性</th>
+                <th>释义</th>
+                <th>关联故事</th>
+                <th style="text-align:right;">操作</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="v : ${vocabList}">
+                <td><strong style="font-size:15px;" th:text="${v.word}">word</strong></td>
+                <td class="meta" th:text="${v.phonetic}">/wɜːd/</td>
+                <td><span class="badge" th:classappend="${'level-' + (v.cefrLevel != null ? v.cefrLevel.toLowerCase() : 'b1')}" th:text="${v.cefrLevel}">B1</span></td>
+                <td class="meta" th:text="${v.wordType}">n.</td>
+                <td th:text="${v.meaningCn}">中文释义</td>
+                <td class="meta">
+                    <span th:if="${v.storyId != null}" th:text="${'#' + v.storyId}">#1</span>
+                    <span th:if="${v.storyId == null}" style="color:var(--text-3);">—</span>
+                </td>
+                <td>
+                    <div class="actions">
+                        <form th:action="@{|/admin/vocabulary/${v.id}/delete|}" method="post" data-confirm="确认删除该词条?" style="display:inline;">
+                            <button class="btn sm danger" type="submit">删除</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="table-empty" th:if="${vocabList.isEmpty()}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg>
+        <p>暂无词汇</p>
+    </div>
+</div>
+        </main>
+    </div>
+</div>
+<script th:src="@{/admin/js/admin.js}"></script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>词汇 · 语镜 Spark Studio</title>
+    <link rel="icon" type="image/x-icon" th:href="@{/favicon.ico}">
+    <link rel="stylesheet" th:href="@{/admin/css/admin.css}">
+</head>
+<body>
+<div class="app">
+    <div th:replace="~{admin/fragments :: sidebar('vocabulary')}"></div>
+    <div class="main">
+        <div th:replace="~{admin/fragments :: topbar('词汇')}"></div>
+        <main class="content">
+            <div th:replace="~{admin/fragments :: alerts}"></div>
+
+
+<div class="page-head">
+    <h2 th:text="${isEdit} ? '编辑词汇' : '新建词汇'">词汇</h2>
+    <p class="sub">添加单词到学习平台的词库。</p>
+</div>
+
+<form th:action="@{/admin/vocabulary/save}" method="post" class="card">
+    <input type="hidden" name="id" th:value="${vocab.id}" />
+
+    <div class="form-grid">
+        <div class="form-row">
+            <label>单词 *</label>
+            <input class="input" name="word" required th:value="${vocab.word}" placeholder="e.g. deadline" />
+        </div>
+        <div class="form-row">
+            <label>音标</label>
+            <input class="input" name="phonetic" th:value="${vocab.phonetic}" placeholder="/ˈdedlaɪn/" />
+        </div>
+
+        <div class="form-row">
+            <label>词性</label>
+            <select class="select" name="wordType">
+                <option value="">— 选择 —</option>
+                <option value="n." th:selected="${vocab.wordType == 'n.'}">n. 名词</option>
+                <option value="v." th:selected="${vocab.wordType == 'v.'}">v. 动词</option>
+                <option value="adj." th:selected="${vocab.wordType == 'adj.'}">adj. 形容词</option>
+                <option value="adv." th:selected="${vocab.wordType == 'adv.'}">adv. 副词</option>
+                <option value="prep." th:selected="${vocab.wordType == 'prep.'}">prep. 介词</option>
+                <option value="conj." th:selected="${vocab.wordType == 'conj.'}">conj. 连词</option>
+                <option value="phrase" th:selected="${vocab.wordType == 'phrase'}">phrase 短语</option>
+            </select>
+        </div>
+        <div class="form-row">
+            <label>CEFR 等级</label>
+            <select class="select" name="cefrLevel">
+                <option value="">— 选择 —</option>
+                <option value="A1" th:selected="${vocab.cefrLevel == 'A1'}">A1</option>
+                <option value="A2" th:selected="${vocab.cefrLevel == 'A2'}">A2</option>
+                <option value="B1" th:selected="${vocab.cefrLevel == 'B1'}">B1</option>
+                <option value="B2" th:selected="${vocab.cefrLevel == 'B2'}">B2</option>
+                <option value="C1" th:selected="${vocab.cefrLevel == 'C1'}">C1</option>
+                <option value="C2" th:selected="${vocab.cefrLevel == 'C2'}">C2</option>
+            </select>
+        </div>
+
+        <div class="form-row full">
+            <label>中文释义 *</label>
+            <input class="input" name="meaningCn" required th:value="${vocab.meaningCn}" placeholder="截止日期" />
+        </div>
+        <div class="form-row full">
+            <label>英文释义</label>
+            <textarea class="textarea" name="meaningEn" rows="2" th:text="${vocab.meaningEn}" placeholder="A point in time by which something must be completed."></textarea>
+        </div>
+
+        <div class="form-row full">
+            <label>例句</label>
+            <textarea class="textarea" name="exampleSentence" rows="2" th:text="${vocab.exampleSentence}" placeholder="We need to meet the deadline by Friday."></textarea>
+        </div>
+        <div class="form-row full">
+            <label>例句翻译</label>
+            <textarea class="textarea" name="exampleTranslation" rows="2" th:text="${vocab.exampleTranslation}" placeholder="我们需要在周五前赶上截止日期。"></textarea>
+        </div>
+
+        <div class="form-row">
+            <label>关联故事</label>
+            <select class="select" name="storyId">
+                <option value="">无</option>
+                <option th:each="s : ${allStories}" th:value="${s.id}" th:text="${s.title}" th:selected="${vocab.storyId == s.id}">story</option>
+            </select>
+        </div>
+        <div class="form-row">
+            <label>关联章节 ID (可选)</label>
+            <input class="input" type="number" name="chapterId" th:value="${vocab.chapterId}" />
+        </div>
+    </div>
+
+    <div style="display:flex; gap:12px; justify-content:flex-end; margin-top:24px; padding-top:20px; border-top:1px solid var(--border);">
+        <a class="btn ghost" th:href="@{/admin/vocabulary}">取消</a>
+        <button type="submit" class="btn primary">保存词汇</button>
+    </div>
+</form>
+        </main>
+    </div>
+</div>
+<script th:src="@{/admin/js/admin.js}"></script>
+</body>
+</html>

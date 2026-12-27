@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>故事 · 语镜 Spark Studio</title>
+    <link rel="icon" type="image/x-icon" th:href="@{/favicon.ico}">
+    <link rel="stylesheet" th:href="@{/admin/css/admin.css}">
+</head>
+<body>
+<div class="app">
+    <div th:replace="~{admin/fragments :: sidebar('stories')}"></div>
+    <div class="main">
+        <div th:replace="~{admin/fragments :: topbar('故事')}"></div>
+        <main class="content">
+            <div th:replace="~{admin/fragments :: alerts}"></div>
+
+            <div class="page-head">
+                <h2>故事</h2>
+                <p class="sub">管理所有英语学习故事,支持上传封面图片与音频。</p>
+                <div class="actions">
+                    <a class="btn primary" th:href="@{/admin/stories/new}">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                        新建故事
+                    </a>
+                </div>
+            </div>
+
+            <div class="table-wrap">
+                <div class="toolbar">
+                    <form th:action="@{/admin/stories}" method="get">
+                        <input class="input sm" name="keyword" th:value="${keyword}" placeholder="搜索故事标题..." />
+                        <button class="btn sm" type="submit">搜索</button>
+                    </form>
+                    <div class="right meta" th:text="'共 ' + ${totalStories} + ' 本'">共 0 本</div>
+                </div>
+
+                <table class="table" th:if="${!stories.isEmpty()}">
+                    <thead>
+                        <tr>
+                            <th>封面</th>
+                            <th>标题</th>
+                            <th>CEFR</th>
+                            <th>分类</th>
+                            <th>章节</th>
+                            <th>状态</th>
+                            <th>更新时间</th>
+                            <th style="text-align:right;">操作</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="s : ${stories}">
+                            <td>
+                                <img class="cover" th:if="${s.coverImageUrl != null and !s.coverImageUrl.isBlank()}" th:src="${s.coverImageUrl}" onerror="this.src='https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=200&q=60'" alt="cover" />
+                                <div class="cover" th:if="${s.coverImageUrl == null or s.coverImageUrl.isBlank()}" style="background:linear-gradient(135deg,#2650cf,#5f3add); display:flex;align-items:center;justify-content:center; color:white;">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                                </div>
+                            </td>
+                            <td>
+                                <div style="font-weight:600;" th:text="${s.title}">Title</div>
+                                <div class="meta" th:text="${s.titleCn}">中文标题</div>
+                            </td>
+                            <td><span class="badge" th:classappend="${'level-' + (s.cefrLevel != null ? s.cefrLevel.toLowerCase() : 'b1')}" th:text="${'CEFR ' + (s.cefrLevel ?: '-')}">CEFR</span></td>
+                            <td><span class="badge" th:text="${s.category}">category</span></td>
+                            <td th:text="${s.totalChapters} + ' 章'">0 章</td>
+                            <td>
+                                <span class="badge success" th:if="${s.status == 2}">已发布</span>
+                                <span class="badge warning" th:if="${s.status == 1}">待审核</span>
+                                <span class="badge" th:if="${s.status == 0}">草稿</span>
+                                <span class="badge danger" th:if="${s.status == 3}">已下线</span>
+                            </td>
+                            <td class="meta" th:text="${#temporals.format(s.updatedAt, 'yyyy-MM-dd')}">2026-01-01</td>
+                            <td>
+                                <div class="actions">
+                                    <a class="btn sm" th:href="@{|/admin/chapters?storyId=${s.id}|}">章节</a>
+                                    <a class="btn sm" th:href="@{|/admin/stories/${s.id}/edit|}">编辑</a>
+                                    <form th:action="@{|/admin/stories/${s.id}/delete|}" method="post" data-confirm="确认删除该故事?" style="display:inline;">
+                                        <button class="btn sm danger" type="submit">删除</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="table-empty" th:if="${stories.isEmpty()}">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                    <p>暂无故事</p>
+                    <a class="btn primary" th:href="@{/admin/stories/new}">立即创建</a>
+                </div>
+
+                <div class="pager" th:if="${totalPages > 1}">
+                    <div>第 <span th:text="${page}">1</span> / <span th:text="${totalPages}">1</span> 页</div>
+                    <div class="pages">
+                        <a th:if="${page > 1}" th:href="@{|/admin/stories?page=${page - 1}&pageSize=${pageSize}&keyword=${keyword ?: ''}|}">上一页</a>
+                        <a th:if="${page < totalPages}" th:href="@{|/admin/stories?page=${page + 1}&pageSize=${pageSize}&keyword=${keyword ?: ''}|}">下一页</a>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+<script th:src="@{/admin/js/admin.js}"></script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+node_modules/
+.vscode/
+.idea/
+*.log
+.DS_Store
+dist/
+build/
+target/
+*.local
+
+# Local secrets and environment overrides
+.env
+.env.*
+!.env.example
+!.env.remote-stores.example
+application-local.yml
+application-prod.yml
+*.pem
+*.key
+*.p12
+*.jks
+
+# Python / RAG runtime
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Runtime data must never be committed
+uploads/
+data/
+!frontend/lexical-spark-c/src/data/
+!frontend/lexical-spark-c/src/data/*.js
+models/
+volumes/
+docker-data/
+
+# Frontend caches and reports
+.vite/
+coverage/
+playwright-report/
+test-results/
+
+# Local IDE/build artifacts and archived source packages
+out/
+.ppt-build/
+archive/source-snapshots/*.zip
+archive/presentation-build/
+
+.env*
+!.env.example
+!docker/lite.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+*.jks
+*.log
+uploads/

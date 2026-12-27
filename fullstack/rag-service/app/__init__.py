@@ -1,0 +1,2 @@
+"""Lexical Spark RAG service."""
+

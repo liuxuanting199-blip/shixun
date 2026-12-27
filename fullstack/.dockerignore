@@ -1,0 +1,12 @@
+.git
+.idea
+.vscode
+**/node_modules
+**/dist
+**/target
+**/.venv
+**/__pycache__
+uploads
+screenshots
+*.zip
+.env

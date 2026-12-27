@@ -1,0 +1,166 @@
+name: lexical-spark-lite
+
+# Single-host deployment for the 2 vCPU / 2 GiB ECS. Copy docker/lite.env.example
+# to a private .env on the server and replace every placeholder before use.
+services:
+  mysql:
+    image: mysql:8.0.43
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ${DB_NAME:-lexical_spark}
+      MYSQL_USER: ${DB_USERNAME:-lexical_spark}
+      MYSQL_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD in .env}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?set DB_ROOT_PASSWORD in .env}
+      TZ: Asia/Shanghai
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --innodb-buffer-pool-size=160M
+      - --max-connections=25
+      - --performance-schema=OFF
+    volumes:
+      - mysql-lite-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+    mem_limit: 384m
+    pids_limit: 100
+    logging:
+      driver: local
+      options:
+        max-size: 10m
+        max-file: "3"
+    networks: [app-net]
+
+  rag:
+    build:
+      context: ./rag-service
+    restart: unless-stopped
+    environment:
+      RAG_SERVICE_TOKEN: ${RAG_SERVICE_TOKEN:?set RAG_SERVICE_TOKEN in .env}
+      RETRIEVAL_MODE: milvus_lite
+      MILVUS_LITE_PATH: /data/milvus/lexical_spark.db
+      MILVUS_COLLECTION: ${MILVUS_COLLECTION:-lexical_spark_chunks}
+      AI_API_KEY: ${AI_API_KEY:-}
+      AI_BASE_URL: ${AI_BASE_URL:-https://dashscope.aliyuncs.com/compatible-mode}
+      AI_EMBEDDING_MODEL: ${AI_EMBEDDING_MODEL:-text-embedding-v2}
+      AI_EMBEDDING_DIMENSION: ${AI_EMBEDDING_DIMENSION:-1536}
+      AI_EMBEDDING_BATCH_SIZE: ${AI_EMBEDDING_BATCH_SIZE:-10}
+      AI_ASR_MODEL: ${AI_ASR_MODEL:-qwen3-asr-flash}
+      AI_TTS_MODEL: ${AI_TTS_MODEL:-cosyvoice-v3-flash}
+      AI_TTS_VOICE: ${AI_TTS_VOICE:-longanyang}
+    volumes:
+      - milvus-lite-data:/data/milvus
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 20
+    mem_limit: 384m
+    pids_limit: 100
+    logging:
+      driver: local
+      options:
+        max-size: 10m
+        max-file: "3"
+    networks: [app-net]
+
+  backend:
+    build:
+      context: ./backend-spring
+    restart: unless-stopped
+    environment:
+      JAVA_TOOL_OPTIONS: -Xms128m -Xmx384m -XX:MaxMetaspaceSize=128m
+      DB_URL: jdbc:mysql://mysql:3306/${DB_NAME:-lexical_spark}?useUnicode=true&characterEncoding=utf8&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai
+      DB_USERNAME: ${DB_USERNAME:-lexical_spark}
+      DB_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD in .env}
+      DB_MAX_POOL_SIZE: 5
+      DB_MIN_IDLE: 1
+      # Flyway owns schema changes. Disable Hibernate's startup-only type validation
+      # because MySQL TINYINT status flags are intentionally represented as Integers.
+      JPA_DDL_AUTO: none
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET in .env}
+      ADMIN_USERNAME: ${ADMIN_USERNAME:-admin}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:?set ADMIN_EMAIL in .env}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?set ADMIN_PASSWORD in .env}
+      LEXICAL_SEED_ENABLED: ${LEXICAL_SEED_ENABLED:-true}
+      PAYMENT_MOCK_ENABLED: "false"
+      MCP_ENABLED: "false"
+      SPRINGDOC_API_DOCS_ENABLED: "false"
+      SPRINGDOC_SWAGGER_UI_ENABLED: "false"
+      # The browser client is served by this compose stack on port 8080. Keep
+      # it allowed even when .env contains a production domain for deployment.
+      CORS_ORIGINS: "${CORS_ORIGINS:-http://localhost:8080},http://localhost:8080,http://127.0.0.1:8080"
+      AI_CHAT_PROVIDER: ${AI_CHAT_PROVIDER:-none}
+      # Do not create OpenAI speech/STT clients when the demo has no model key.
+      SPRING_AI_MODEL_AUDIO_SPEECH: none
+      SPRING_AI_MODEL_AUDIO_TRANSCRIPTION: none
+      SPRING_AI_MODEL_EMBEDDING: none
+      SPRING_AI_MODEL_IMAGE: none
+      SPRING_AI_MODEL_MODERATION: none
+      AI_API_KEY: ${AI_API_KEY:-}
+      AI_BASE_URL: ${AI_BASE_URL:-https://dashscope.aliyuncs.com/compatible-mode}
+      AI_CHAT_MODEL: ${AI_CHAT_MODEL:-qwen-plus}
+      RAG_SERVICE_TOKEN: ${RAG_SERVICE_TOKEN:?set RAG_SERVICE_TOKEN in .env}
+      RAG_BASE_URL: http://rag:8000
+      UPLOAD_DIR: /app/uploads
+      UPLOAD_MAX_SIZE: 5242880
+    volumes:
+      - uploads-data:/app/uploads
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      mysql:
+        condition: service_healthy
+      rag:
+        condition: service_healthy
+    mem_limit: 512m
+    pids_limit: 150
+    logging:
+      driver: local
+      options:
+        max-size: 10m
+        max-file: "3"
+    networks: [app-net]
+
+  web:
+    build:
+      context: .
+      dockerfile: docker/frontend.Dockerfile
+      args:
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-/api/v1}
+        VITE_BAIDU_DH_TOKEN: ${VITE_BAIDU_DH_TOKEN:-}
+        VITE_BAIDU_DH_FIGURE_ID: ${VITE_BAIDU_DH_FIGURE_ID:-}
+        VITE_BAIDU_DH_TTS_PERSON: ${VITE_BAIDU_DH_TTS_PERSON:-}
+        VITE_BAIDU_DH_BACKGROUND_URL: ${VITE_BAIDU_DH_BACKGROUND_URL:-}
+        VITE_BAIDU_DH_DEBUGGER: ${VITE_BAIDU_DH_DEBUGGER:-false}
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_started
+    ports:
+      - "127.0.0.1:8080:80"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1/ >/dev/null || exit 1"]
+      interval: 10s
+      timeout: 3s
+      retries: 12
+    mem_limit: 128m
+    pids_limit: 50
+    logging:
+      driver: local
+      options:
+        max-size: 10m
+        max-file: "3"
+    networks: [app-net]
+
+networks:
+  app-net:
+    driver: bridge
+
+volumes:
+  mysql-lite-data:
+  milvus-lite-data:
+  uploads-data:

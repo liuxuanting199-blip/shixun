@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>用户 · 语镜 Spark Studio</title>
+    <link rel="icon" type="image/x-icon" th:href="@{/favicon.ico}">
+    <link rel="stylesheet" th:href="@{/admin/css/admin.css}">
+</head>
+<body>
+<div class="app">
+    <div th:replace="~{admin/fragments :: sidebar('users')}"></div>
+    <div class="main">
+        <div th:replace="~{admin/fragments :: topbar('用户')}"></div>
+        <main class="content">
+            <div th:replace="~{admin/fragments :: alerts}"></div>
+
+
+<div class="page-head">
+    <h2>用户</h2>
+    <p class="sub">查看注册用户、学习进度与状态。</p>
+</div>
+
+<div class="card" style="padding:0;">
+    <div class="toolbar">
+        <span class="meta" th:text="${'共 ' + total + ' 位用户'}">0</span>
+        <div class="right meta" th:text="${'第 ' + page + ' / ' + totalPages + ' 页'}">page</div>
+    </div>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>账号</th>
+                <th>邮箱</th>
+                <th>CEFR</th>
+                <th>状态</th>
+                <th>学习时长</th>
+                <th>连续天数</th>
+                <th>注册时间</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="u : ${users}">
+                <td th:text="${u.id}">1</td>
+                <td><strong th:text="${u.username}">name</strong></td>
+                <td class="meta" th:text="${u.email}">email</td>
+                <td>
+                    <span class="badge" th:classappend="${'level-' + (u.cefrLevel != null ? u.cefrLevel.toLowerCase() : 'b1')}" th:text="${u.cefrLevel}">B1</span>
+                </td>
+                <td>
+                    <span class="badge success" th:if="${u.status == 1}">活跃</span>
+                    <span class="badge" th:if="${u.status == 2}">不活跃</span>
+                    <span class="badge danger" th:if="${u.status == 3}">受限</span>
+                </td>
+                <td th:text="${u.totalStudyHours != null ? u.totalStudyHours + ' h' : '0 h'}">0 h</td>
+                <td>
+                    <span class="badge" th:if="${u.currentStreak != null and u.currentStreak > 0}" th:text="${u.currentStreak + ' 天'}">0 天</span>
+                    <span th:if="${u.currentStreak == null or u.currentStreak == 0}" class="meta">—</span>
+                </td>
+                <td class="meta" th:text="${#temporals.format(u.createdAt, 'yyyy-MM-dd')}">2026-01-01</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="pager" th:if="${totalPages > 1}">
+        <div th:text="${'共 ' + total + ' 条 · 第 ' + page + ' / ' + totalPages + ' 页'}"></div>
+        <div class="pages">
+            <a th:if="${page > 1}" th:href="@{|/admin/users?page=${page - 1}&pageSize=${pageSize}|}">上一页</a>
+            <a th:if="${page < totalPages}" th:href="@{|/admin/users?page=${page + 1}&pageSize=${pageSize}|}">下一页</a>
+        </div>
+    </div>
+</div>
+        </main>
+    </div>
+</div>
+<script th:src="@{/admin/js/admin.js}"></script>
+</body>
+</html>

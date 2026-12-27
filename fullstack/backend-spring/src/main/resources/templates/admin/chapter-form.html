@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>章节 · 语镜 Spark Studio</title>
+    <link rel="icon" type="image/x-icon" th:href="@{/favicon.ico}">
+    <link rel="stylesheet" th:href="@{/admin/css/admin.css}">
+</head>
+<body>
+<div class="app">
+    <div th:replace="~{admin/fragments :: sidebar('chapters')}"></div>
+    <div class="main">
+        <div th:replace="~{admin/fragments :: topbar('章节')}"></div>
+        <main class="content">
+            <div th:replace="~{admin/fragments :: alerts}"></div>
+
+
+<div class="page-head">
+    <h2 th:text="${isEdit} ? '编辑章节' : '新建章节'">章节</h2>
+    <p class="sub">
+        所属故事:
+        <strong th:text="${story.title + (story.titleCn != null ? ' / ' + story.titleCn : '')}"></strong>
+    </p>
+</div>
+
+<form th:action="@{/admin/chapters/save}" method="post" enctype="multipart/form-data" class="card">
+    <input type="hidden" name="id" th:value="${chapter.id}" />
+    <input type="hidden" name="storyId" th:value="${chapter.storyId}" />
+
+    <div class="form-grid">
+        <div class="form-row">
+            <label>章节序号 *</label>
+            <input class="input" type="number" min="1" name="chapterNumber" required th:value="${chapter.chapterNumber}" />
+        </div>
+        <div class="form-row">
+            <label>预计时长 (分钟)</label>
+            <input class="input" type="number" min="3" name="estimatedMinutes" th:value="${chapter.estimatedMinutes != null ? chapter.estimatedMinutes : 15}" />
+        </div>
+
+        <div class="form-row">
+            <label>章节标题 (英文) *</label>
+            <input class="input" name="title" required th:value="${chapter.title}" placeholder="Chapter Heading in English" />
+        </div>
+        <div class="form-row">
+            <label>章节标题 (中文)</label>
+            <input class="input" name="titleCn" th:value="${chapter.titleCn}" placeholder="中文小标题" />
+        </div>
+
+        <div class="form-row full">
+            <label>阅读内容 (英文)</label>
+            <textarea class="textarea" name="readingContentEn" rows="10" placeholder="The full English chapter text..." th:text="${chapter.readingContentEn}"></textarea>
+            <div class="hint">支持长文本, 将直接展示在用户端阅读页。</div>
+        </div>
+        <div class="form-row full">
+            <label>阅读内容 (中文)</label>
+            <textarea class="textarea" name="readingContentCn" rows="6" placeholder="中文对照翻译..." th:text="${chapter.readingContentCn}"></textarea>
+        </div>
+
+        <div class="form-row full">
+            <label>音频文件</label>
+            <div style="display:flex; gap:16px; align-items:flex-start;">
+                <div style="flex:1;">
+                    <label class="upload-zone" style="display:block;">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+                        <div>点击或拖拽上传音频</div>
+                        <div class="meta" style="margin-top:4px;">支持 MP3 / WAV / M4A · 最大 50MB</div>
+                        <div class="filename"></div>
+                        <input type="file" name="audioFile" accept="audio/*" />
+                    </label>
+                    <div class="form-row" style="margin-top:12px; margin-bottom:0;">
+                        <label>或填写音频 URL</label>
+                        <input class="input sm" name="audioUrl" th:value="${chapter.audioUrl}" placeholder="https://... 或 /uploads/audio/..." />
+                    </div>
+                </div>
+                <div th:if="${chapter.audioUrl != null and !chapter.audioUrl.isBlank()}" style="width:240px;">
+                    <label>当前音频</label>
+                    <audio th:src="${chapter.audioUrl}" controls style="width:100%;"></audio>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-row full">
+            <label>AI 上下文洞察</label>
+            <textarea class="textarea" name="aiContextInsight" rows="3" placeholder="What is the deeper meaning? Cultural notes..." th:text="${chapter.aiContextInsight}"></textarea>
+        </div>
+        <div class="form-row full">
+            <label>文化提示</label>
+            <textarea class="textarea" name="culturalTips" rows="2" placeholder="Specific cultural references in this chapter..." th:text="${chapter.culturalTips}"></textarea>
+        </div>
+
+        <div class="form-row">
+            <label>状态</label>
+            <select class="select" name="status">
+                <option value="0" th:selected="${chapter.status == 0}">草稿</option>
+                <option value="1" th:selected="${chapter.status == 1}">已完成</option>
+                <option value="2" th:selected="${chapter.status == 2}">已发布</option>
+            </select>
+        </div>
+    </div>
+
+    <div style="display:flex; gap:12px; justify-content:flex-end; margin-top:24px; padding-top:20px; border-top:1px solid var(--border);">
+        <a class="btn ghost" th:href="@{|/admin/chapters?storyId=${chapter.storyId}|}">取消</a>
+        <button type="submit" class="btn primary">保存章节</button>
+    </div>
+</form>
+        </main>
+    </div>
+</div>
+<script th:src="@{/admin/js/admin.js}"></script>
+</body>
+</html>

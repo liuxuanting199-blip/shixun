@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>听力 · 语镜 Spark Studio</title>
+    <link rel="icon" type="image/x-icon" th:href="@{/favicon.ico}">
+    <link rel="stylesheet" th:href="@{/admin/css/admin.css}">
+</head>
+<body>
+<div class="app">
+    <div th:replace="~{admin/fragments :: sidebar('listening')}"></div>
+    <div class="main">
+        <div th:replace="~{admin/fragments :: topbar('听力')}"></div>
+        <main class="content">
+            <div th:replace="~{admin/fragments :: alerts}"></div>
+
+
+<div class="page-head">
+    <h2>听力</h2>
+    <p class="sub">查看故事的听力素材与音频。未上传音频时, 浏览器将自动用 TTS 朗读原文。</p>
+</div>
+
+<div class="card" style="padding:18px;">
+    <form method="get" th:action="@{/admin/listening}" style="display:flex; gap:12px; align-items:center;">
+        <label style="font-weight:600; margin:0;">选择故事</label>
+        <select class="select" name="storyId" onchange="this.form.submit()" style="max-width:340px;">
+            <option value="">— 选择 —</option>
+            <option th:each="s : ${allStories}" th:value="${s.id}" th:text="${s.title + (s.titleCn != null ? ' / ' + s.titleCn : '')}" th:selected="${selectedStoryId == s.id}">story</option>
+        </select>
+    </form>
+</div>
+
+<div th:if="${story != null and !chapters.isEmpty()}" style="margin-top:16px;">
+    <div class="card">
+        <div class="card-head">
+            <h3 th:text="${story.title}">Story</h3>
+            <span class="meta" th:text="${story.titleCn}"></span>
+        </div>
+        <div th:each="c : ${chapters}" class="audio-card" th:attr="data-chapter=${c.id}">
+            <div class="title" th:text="${'第 ' + c.chapterNumber + ' 章 · ' + c.title}">Chapter</div>
+            <div class="subtitle" th:text="${c.titleCn}">中文</div>
+
+            <!-- 上传了音频就用音频, 否则用 TTS 朗读 -->
+            <div class="player-row" style="display:flex; align-items:center; gap:12px; margin-top:8px;">
+                <audio th:if="${c.audioUrl != null and !c.audioUrl.isBlank()}" controls preload="none" th:src="${c.audioUrl}" style="flex:1; height:36px;"></audio>
+
+                <!-- TTS 兜底 (没有音频时显示) -->
+                <div th:if="${c.audioUrl == null or c.audioUrl.isBlank()}" style="flex:1; display:flex; align-items:center; gap:10px;">
+                    <button type="button" class="btn primary tts-play"
+                            th:data-chapter="${c.id}"
+                            style="display:inline-flex; align-items:center; gap:6px;">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                        <span>朗读本章</span>
+                    </button>
+                    <button type="button" class="btn sm tts-stop" th:data-chapter="${c.id}" style="display:none;">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><rect x="6" y="6" width="12" height="12"/></svg>
+                        停止
+                    </button>
+                    <span class="meta tts-status" th:data-chapter="${c.id}">浏览器 TTS · 约 <span class="tts-len">--</span> 句</span>
+                </div>
+            </div>
+
+            <div class="content" th:attr="data-content=${c.readingContentEn}" th:text="${c.readingContentEn}">Reading content…</div>
+        </div>
+    </div>
+</div>
+
+<div th:if="${story != null and chapters.isEmpty()}" class="card" style="margin-top:16px; padding:60px 20px; text-align:center;">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="width:48px;height:48px;color:var(--text-3);margin-bottom:12px;"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3z"/></svg>
+    <p style="color:var(--text-3); margin:0;">该故事暂无章节, 请先添加章节内容。</p>
+</div>
+
+<div th:if="${story == null}" class="card" style="margin-top:16px; padding:60px 20px; text-align:center;">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="width:48px;height:48px;color:var(--text-3);margin-bottom:12px;"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3z"/></svg>
+    <p style="color:var(--text-3); margin:0;">请先选择一本故事</p>
+</div>
+        </main>
+    </div>
+</div>
+<script th:src="@{/admin/js/tts.js}"></script>
+<script th:src="@{/admin/js/admin.js}"></script>
+<script>
+/* 听力页 TTS 绑定 */
+document.addEventListener('DOMContentLoaded', function () {
+    if (!window.speechSynthesis) {
+        document.querySelectorAll('.tts-play').forEach(function (b) {
+            b.disabled = true;
+            b.title = '当前浏览器不支持 Web Speech API';
+        });
+        return;
+    }
+
+    const player = new SpeechPlayer();
+    let activeChapter = null;
+
+    document.querySelectorAll('.audio-card').forEach(function (card) {
+        const cid = card.getAttribute('data-chapter');
+        const playBtn = card.querySelector('.tts-play');
+        const stopBtn = card.querySelector('.tts-stop');
+        const status = card.querySelector('.tts-status');
+        const lenEl = card.querySelector('.tts-len');
+        const contentEl = card.querySelector('.content');
+        if (!playBtn || !contentEl) return;
+
+        const text = (contentEl.getAttribute('data-content') || '').trim();
+        const sentenceCount = text ? text.split(/(?<=[.!?\n])\s+/).filter(Boolean).length : 0;
+        if (lenEl) lenEl.textContent = sentenceCount;
+
+        playBtn.addEventListener('click', function () {
+            if (!text) return;
+            if (activeChapter && activeChapter !== cid) {
+                // 停掉上一个
+                const prev = document.querySelector('.audio-card[data-chapter="' + activeChapter + '"]');
+                if (prev) {
+                    const pb = prev.querySelector('.tts-play'); if (pb) pb.style.display = '';
+                    const sb = prev.querySelector('.tts-stop'); if (sb) sb.style.display = 'none';
+                }
+            }
+            activeChapter = cid;
+            playBtn.style.display = 'none';
+            if (stopBtn) stopBtn.style.display = '';
+            if (status) status.textContent = '朗读中…';
+            player.speak(text, {
+                lang: 'en-US',
+                rate: 0.95,
+                onend: () => {
+                    playBtn.style.display = '';
+                    if (stopBtn) stopBtn.style.display = 'none';
+                    if (status) status.textContent = '已完成 · 共 ' + sentenceCount + ' 句';
+                    activeChapter = null;
+                },
+                onerror: () => {
+                    playBtn.style.display = '';
+                    if (stopBtn) stopBtn.style.display = 'none';
+                    if (status) status.textContent = '朗读失败, 请重试';
+                }
+            });
+        });
+
+        if (stopBtn) {
+            stopBtn.addEventListener('click', function () {
+                player.stop();
+                playBtn.style.display = '';
+                stopBtn.style.display = 'none';
+                if (status) status.textContent = '已停止';
+            });
+        }
+    });
+});
+</script>
+</body>
+</html>

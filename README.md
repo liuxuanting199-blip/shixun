@@ -2,9 +2,16 @@
 
 [English](#english) · [本地运行](#quick-start) · [参与开发](CONTRIBUTING.md) · [MIT](LICENSE)
 
+## 选择版本 · Choose a version
+
+- **[全栈版 · Full stack](fullstack/)** — Vue 用户端与管理端、Spring Boot、Python 检索服务及 MySQL。使用 Docker Compose 在本地运行。
+- **[前端演示 · Frontend demo](#quick-start)** — 只需 Node.js，使用模拟数据体验以下页面。
+
+## 前端演示
+
 语镜把英语听、说、读、写练习放在同一个故事章节里。想试试这个思路？启动前端后，用下表中的链接打开第 1 章，先读一遍故事，再切换到听力、口语和写作页面，看看同一段情节如何变成四种练习。
 
-**当前版本是可独立运行的 Vue 3 前端原型。** 演示使用模拟数据，无需配置 API 密钥。仓库未包含 Spring Boot 后端，不能用演示结果判断真实语音识别或 AI 评分效果。管理界面用于演示，请勿接入真实用户数据。
+**下方演示是可独立运行的 Vue 3 前端原型。** 演示使用模拟数据，无需配置 API 密钥。本演示不调用后端，不能用演示结果判断真实语音识别或 AI 评分效果。管理界面用于演示，请勿接入真实用户数据。
 
 | 沉浸式阅读 · Reading | 角色扮演 · Speaking |
 | --- | --- |
@@ -55,7 +62,7 @@ npm run preview -- --host 127.0.0.1
 
 Lexical Spark is a story-based English learning prototype built with Vue 3, TypeScript, Pinia and Vite. Explore the same chapter through reading, listening, speaking and writing. The images above are design references.
 
-Follow [Quick start](#quick-start) with Node.js 24 and npm. Open the URL printed by Vite, then try the four chapter links in the table. The demo uses mock data and requires no API key. The Spring Boot backend and live AI assessment services are outside this repository. Treat Studio as a demo, with no production access control.
+Follow [Quick start](#quick-start) with Node.js 24 and npm. Open the URL printed by Vite, then try the four chapter links in the table. The demo uses mock data and requires no API key. For the Spring Boot backend, both Vue apps and the Python retrieval service, see [Full stack](fullstack/). Treat Studio as a demo, with no production access control.
 
 Run `npm run build` in `frontend/lexical_spark` to check types and build the app. Serve the contents of `dist/` at the site root with an `index.html` fallback for client-side routes.
 
